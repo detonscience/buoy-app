@@ -27,10 +27,14 @@ jobs:
           npx cap sync ios
       - name: Install App Store Connect key
         env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
-          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          KEY="$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          # Accept either the .p8 file's text pasted as-is (ASC_KEY_P8) or base64 (ASC_KEY_P8_BASE64).
+          if [ -n "$ASC_KEY_P8" ]; then printf '%s\n' "$ASC_KEY_P8" > "$KEY"; else echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$KEY"; fi
+          grep -q "BEGIN PRIVATE KEY" "$KEY" || { echo "::error::The App Store Connect key secret is missing or not a .p8 key"; exit 1; }
           plutil -replace teamID -string "$APPLE_TEAM_ID" ios-config/ExportOptions.plist
       - name: Archive
         run: |

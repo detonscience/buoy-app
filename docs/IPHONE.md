@@ -22,7 +22,7 @@ In the repo, open **Settings > Secrets and variables > Actions > New repository 
 | `APPLE_TEAM_ID` | your Team ID |
 | `ASC_KEY_ID` | the Key ID |
 | `ASC_ISSUER_ID` | the Issuer ID |
-| `ASC_KEY_P8_BASE64` | the `.p8` file as base64: on a Mac run `base64 -i AuthKey_XXXX.p8 \| pbcopy`; on Windows PowerShell run `[Convert]::ToBase64String([IO.File]::ReadAllBytes("AuthKey_XXXX.p8")) \| Set-Clipboard` |
+| `ASC_KEY_P8` | the whole text of the downloaded `AuthKey_XXXX.p8` file. Open it in TextEdit or Notepad, select all, copy, paste. Include the BEGIN and END lines. |
 
 ## 4. Build
 
