@@ -1,0 +1,8 @@
+{
+  "appId": "app.buoy.companion",
+  "appName": "Buoy",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#0B7472" }
+  }
+}

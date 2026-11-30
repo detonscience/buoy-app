@@ -1,0 +1,35 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install
+        run: npm install
+      - name: Build web app
+        run: npm run build
+      - name: Add Android project and sync
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#0B7472' --splashBackgroundColor '#0B7472'
+          npx cap sync android
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buoy-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
