@@ -1,0 +1,200 @@
+# Buoy reality-check cards. One per line: habit|tone|tags|text
+# habit: alcohol weed opioids stimulants drugs(any drug) porn gambling nicotine scrolling food any
+# tone: f funny, s sarcastic, t tough love, v savage (playful roast of the choice, never of the person's worth)
+# tags (what's at stake, used to tailor): kids family love career money health driving legal looks time sleep mind
+alcohol|v|driving,legal|YEAH, SOUNDS LIKE A DUI MIGHT BE SOMETHING BENEFICIAL. RIGHT, DUMMY?
+alcohol|v|driving,money,legal|A DUI can run $10,000 or more in fines, lawyers and insurance. For a drink you won't remember. Genius move.
+alcohol|v|driving,legal|Nothing says "I've got this" like explaining to a cop why the road has three lanes.
+alcohol|v|driving,career|Can't wait to Uber to work for a year because of tonight? Bold.
+alcohol|s|driving,legal|Sure, you're "fine to drive." Every person in a DUI mugshot said the exact same thing.
+alcohol|t|driving,family|A DUI crash doesn't just wreck your life. It wrecks someone else's family too.
+alcohol|t|driving,legal|One night of bad judgment can mean a criminal record that follows every job application you ever fill out.
+alcohol|f|driving|Your car has a breathalyzer interlock now. It's like a roommate who judges every single breath.
+alcohol|s|driving,money|Insurance companies love DUIs. Your premium is about to become their favorite hobby.
+alcohol|t|driving|If you have to ask if you're okay to drive, you already know the answer.
+alcohol|v|kids,family|Your kids will remember the dad or mom who was "tired" every night. Real legacy stuff, champ.
+alcohol|t|kids,family|Kids don't remember what you said. They remember who you were after 8 PM.
+alcohol|t|kids,family|Custody judges read police reports. "Just a few drinks" looks different on paper.
+alcohol|s|kids|Nothing says quality time like slurring through a bedtime story.
+alcohol|f|kids|Your kid wants to play catch tomorrow morning. Your hangover has other plans.
+alcohol|t|family,love|The people who love you are counting your drinks too. They're just too kind to say it.
+alcohol|v|love|Ah yes, the 2 AM argument you started and won't remember. Romance isn't dead, it's just drunk.
+alcohol|s|love|Your partner definitely loves tucking you into bed fully clothed. Very romantic.
+alcohol|t|love|"I was drunk" has never fixed anything. It's an explanation, not an apology.
+alcohol|f|love|Drunk you texts like a poet. Sober you reads it like a crime scene.
+alcohol|v|career|Showing up to the 9 AM meeting smelling like a brewery. Promotion incoming, surely.
+alcohol|t|career|Hangovers cost you more than headaches. They cost you the version of you who'd get the promotion.
+alcohol|s|career|Calling in "sick" again? Your boss totally believes the 4th migraine this month.
+alcohol|f|career|Your work output on hangover days: one email, three snacks, and a nap in the car.
+alcohol|t|money|$15 a night, four nights a week, is over $3,000 a year. What would you rather have?
+alcohol|v|money|Spent $80 at the bar and remembered $20 of it. Incredible value, really.
+alcohol|s|money|Opening your banking app the next morning is a great way to sober up fast.
+alcohol|f|money|The bartender knows your order. Your bank knows your pattern. Your wallet knows grief.
+alcohol|t|health|Alcohol is linked to at least seven types of cancer. That fourth drink is not a vitamin.
+alcohol|t|health|Your liver can't text you. Fatty liver has no symptoms until it really, really does.
+alcohol|s|health|"Red wine is good for your heart." Said the wine industry, and nobody who reads current research.
+alcohol|f|health|Your liver has filed a formal complaint with HR. HR is also your liver.
+alcohol|v|health|Gave yourself heartburn, a headache and acid reflux, and paid for the privilege. Outstanding.
+alcohol|t|health|Heavy drinking raises your blood pressure every single time. Your heart keeps the receipts.
+alcohol|t|sleep|Alcohol knocks you out but steals your deep sleep. You're unconscious, not rested.
+alcohol|f|sleep|You slept 9 hours and woke up feeling like you were hit by a slow bus. That's alcohol sleep.
+alcohol|s|looks|Puffy face, red eyes, beer gut. Clearly the drink is doing wonders for your look.
+alcohol|f|looks|A beer has about 150 calories. Six beers is a whole extra dinner you didn't even taste.
+alcohol|v|looks|Wanted abs, chose a six-pack of the wrong kind. Classic mix-up.
+alcohol|t|mind|Alcohol is a depressant. The lift lasts an hour. The low can last into next week.
+alcohol|s|mind|"Hangxiety" is so fun. Spending tomorrow sure that everyone hates you. Totally worth it.
+alcohol|f|mind|Drunk you made promises, plans and a new best friend. Sober you has questions.
+alcohol|v|legal|Bar fights look cool in movies. In real life they look like a court date and a dentist bill.
+alcohol|t|legal|Public intoxication, assault, property damage. Most arrests on a Friday night start with "a few drinks."
+alcohol|s|time|Lost Saturday to a hangover again? Good thing weekends are unlimited.
+alcohol|t|time|Every hangover day is a day of your life you don't get back. Count them this year.
+alcohol|f||The fourth beer has never told a joke the third beer didn't already tell better.
+alcohol|f||Water has never once made anyone sing karaoke against their will.
+alcohol|f||Fun fact: nobody has ever woken up and said "I wish I'd had that one more drink."
+alcohol|f||The bar will still be there next week. So will your dignity, if you leave now.
+alcohol|f||Last call exists for a reason. Your reason can arrive a bit earlier.
+alcohol|f||Drunk food at 2 AM is never the great idea it was at 1:59 AM.
+alcohol|s||Yes, one more will definitely make tonight better. That's worked every other time, right?
+alcohol|s||Tomorrow-you loves cleaning up tonight-you's mess. Said nobody, ever.
+alcohol|s||Ah, "just one more." The most-told lie in bar history.
+alcohol|s||Bold strategy: pay $9 to feel worse tomorrow.
+alcohol|s||Great idea to break the seal on the tequila. What could possibly go wrong?
+alcohol|s||You're not an alcoholic, you just plan your whole week around drinking. Totally different.
+alcohol|v||Drink number five: because drink number four had such good judgment.
+alcohol|v||Imagine needing a liquid to be fun. Couldn't be you, right? Right?
+alcohol|v||Blacking out isn't a personality, champ.
+alcohol|v||You said "I'm only having two" four drinks ago. Math is hard tonight, huh?
+alcohol|t||The drink doesn't care about you. It only wants the next one.
+alcohol|t||You already know how this ends. You've seen this episode.
+alcohol|t||"I deserve it" is the most expensive sentence you say.
+alcohol|t||Nobody remembers who left early. Everybody remembers who couldn't stop.
+alcohol|t||If you can't have just one, maybe that's the information.
+weed|f|mind|You don't need weed to watch cartoons. They're funny sober too, we checked.
+weed|f|money|You've spent enough on weed this year to buy a decent used car. And you still can't find your lighter.
+weed|f|time|"I'll start the project after this bowl." The project would like a word.
+weed|s|mind|Nothing builds motivation like lying on the couch for six hours. Hustle culture, really.
+weed|s|money|A $60 eighth every week? Investing in your future, clearly.
+weed|s|career|Hope your next job doesn't drug test. Oh wait, lots of them do.
+weed|v|mind|Forgot what you walked into the room for? Again? Big brain energy, truly.
+weed|v|career|"I'm more creative high." Cool, where's all the stuff you made?
+weed|t|mind|Daily weed use is linked to anxiety, paranoia and, for some people, psychosis. It's not "just a plant."
+weed|t|sleep|Using weed to sleep can backfire. Quit and you get weeks of vivid dreams and bad nights while your brain readjusts.
+weed|t|health|Cannabis hyperemesis is real: daily users can end up with nonstop vomiting in the ER.
+weed|t|legal,driving|Driving high is still impaired driving. Cops can charge it, and courts don't care that it's legal to buy.
+weed|t|career|Plenty of jobs, licenses and security clearances are still off-limits if you test positive.
+weed|t|time|If you can't enjoy a normal Tuesday without being high, the weed is running the show.
+weed|s|love|Your partner totally loves talking to someone who is only half there every night.
+opioids|t|health|Pills bought on the street can contain fentanyl. You can't see it, smell it or taste it.
+opioids|t|health|About 2 mg of fentanyl, the size of a few grains of salt, can kill. Don't use alone. Carry naloxone.
+opioids|t|family|Overdose doesn't end your pain. It hands it to everyone who loves you.
+opioids|t|health|Tolerance drops fast after a break. Taking your old dose after time off is how many overdoses happen.
+opioids|t|money,legal|Opioid habits drain savings, then relationships, then everything else. Get help early. It works.
+opioids|s|health|Constipation, nodding off and sweating through withdrawal. What a glamorous lifestyle.
+opioids|t|kids|Kids find pills. Lock them up, or better yet, ask for help getting off them.
+opioids|t|health|Medications like buprenorphine and methadone cut overdose risk dramatically. Asking a doctor is strength, not failure.
+opioids|v|health|"I can handle it." That's also what the nodding-off person on the couch said.
+stimulants|t|health|Cocaine and meth push your heart rate and blood pressure up hard. Young people have heart attacks from them.
+stimulants|t|health|Street cocaine is often cut with fentanyl now. One line is a gamble with your life.
+stimulants|s|money|Spending $100 to talk fast about nothing at a party. Great investment.
+stimulants|v|mind|Up till 6 AM grinding your teeth and texting people you don't like. Living the dream, genius.
+stimulants|t|mind|The crash after the high is a depression your brain has to dig out of. Every time.
+stimulants|t|sleep|Stimulants steal sleep, and sleep loss alone can cause paranoia and hallucinations.
+stimulants|f|looks|Your jaw has been clenched so long it now has a gym membership.
+stimulants|t|love|Nobody falls in love with who you are on a comedown.
+stimulants|s|health|Nosebleeds are a great accessory. Very fashionable.
+stimulants|t|legal|Possession charges can cost you jobs, housing and student aid for years.
+drugs|f||Real flex: remembering your weekend.
+drugs|f|mind|Your serotonin is not a bank account you can overdraw forever.
+drugs|f|mind|Your brain is not a group project. Stop letting strangers' chemistry do the work.
+drugs|s||Nothing says "I've got my life together" like checking your pockets for evidence.
+drugs|s|family|Paranoia, an empty wallet and missed calls from Mom. What a bundle deal.
+drugs|s|health|Sure, mix it with something else. What could possibly go wrong?
+drugs|v|money|Your dealer drives a nicer car than you. Wonder who paid for it, champ.
+drugs|v||"Just this once," for the 40th time. Your memory is really doing great.
+drugs|t|money|Every dealer's business plan depends on you saying "just this once" again.
+drugs|t|mind|The high is borrowed. The comedown is the bill, with interest.
+drugs|t|health|A bad batch doesn't care how careful you thought you were.
+drugs|t||If you need it to feel normal, it stopped being a party a while ago.
+drugs|t|legal|One possession charge can show up on background checks for years.
+drugs|t|career|Professional licenses, from nursing to trucking, can be lost over a single failed test.
+drugs|t|family|Addiction is a family disease. Everyone around you is already paying for it.
+porn|f|time|Your browser history shouldn't need a lawyer.
+porn|f||Go outside. The graphics are incredible and it's free.
+porn|f||The internet will still be there in 20 minutes. Go for a walk first.
+porn|f|time|Incognito mode hides it from your browser, not from your conscience.
+porn|f|sleep|It's 2 AM. Your phone brightness is at 100% and so is your regret.
+porn|s||Seven tabs open and somehow still not satisfied. Classic.
+porn|s|love|Nothing builds confidence like hiding your screen from everyone you love.
+porn|s|time|Great use of an hour. You'll definitely feel amazing afterwards.
+porn|s|love|Your real partner can't compete with an edited fantasy. Weird how comparing ruins things.
+porn|v|time|Spent an hour "searching" like it's a research project. Still no PhD, genius.
+porn|v|love|Swiping through strangers while ignoring the actual person texting you. Smooth.
+porn|v||You've seen more of strangers than your own goals this week. Priorities, champ.
+porn|t||It's made by companies paid to keep you clicking, not to make your life better.
+porn|t|mind|Every session trains your brain to need more and feel less.
+porn|t|love|Real connection is harder. That's why it's worth more.
+porn|t|mind|Bored, lonely, stressed or tired? Fix that instead. This won't.
+porn|t|love|Secrets in a relationship grow. Porn habits are one of the most common ones partners find.
+porn|t|career|People have lost jobs over what was on their work laptop. Don't be a story.
+porn|t|mind|The shame loop is real: feel bad, watch to escape, feel worse. Break it here.
+porn|t|kids|Kids find phones. Kids find history. Protect them and yourself.
+porn|t|time|Track the hours. Most people are shocked by the total.
+gambling|f|money|Want a guaranteed return? Put the bet in a jar. You win every time.
+gambling|f||The slot machine has no memory, and no feelings for you either.
+gambling|f|money|The free drinks at the casino are the most expensive drinks you'll ever have.
+gambling|s||"One more to win it back." The casino's favorite sentence.
+gambling|s|money|Flashing lights and free drinks. Clearly a sound investment strategy.
+gambling|s|money|Your "system" is working great. For the casino.
+gambling|s|family|Your family will love hearing the rent money is "on a sure thing."
+gambling|v|money|You bet your paycheck on a guy kicking a ball. Brilliant financial planning, dummy.
+gambling|v|money|Parlay of 12 legs? Sure, and I'm the Queen of England.
+gambling|v||The house always wins. You know who isn't the house? You, genius.
+gambling|t|money|The house doesn't need luck. It has math. You're paying for the building.
+gambling|t|money|Chasing losses is how small losses become life-changing ones.
+gambling|t||Sportsbooks limit people who win. Think about who they keep.
+gambling|t|love,family|Gambling debt is one of the top reasons marriages end. It hides until it can't.
+gambling|t|legal|Some people "borrow" from work or family to keep betting. That's how gambling turns into a crime.
+gambling|t|mind|Problem gambling has one of the highest suicide rates of any addiction. If it's getting dark, call a helpline now.
+gambling|t|money|Apps make betting one tap away so you never feel the money leave. Delete the app.
+gambling|t|kids|Your kids' college fund isn't a bankroll.
+nicotine|f||Your vape flavor is called Blue Razz Ice. Your lungs would like a word.
+nicotine|f|money|You pay a company to make you anxious until you pay them again. Great deal.
+nicotine|f|looks|Nothing says attractive like smelling like an ashtray in a car fire.
+nicotine|s||Nothing relaxes you like a craving you didn't have before you started.
+nicotine|s|money|$10 a pack, a pack a day, $3,650 a year. Sound investment.
+nicotine|v||Sucking on a USB stick every 4 minutes. Very cool, very independent.
+nicotine|v|health|Paying to cough. Incredible.
+nicotine|t||The "stress relief" is just relief from the withdrawal it caused.
+nicotine|t||A craving lasts about 5 minutes. You can outlast 5 minutes.
+nicotine|t|health|Smoking kills up to half of the people who keep doing it. Those aren't good odds.
+nicotine|t|kids|Kids copy what you do, not what you say.
+nicotine|t|health|Within weeks of quitting, circulation improves and breathing gets easier. Your body is waiting.
+nicotine|t|looks|Smoking ages your skin faster and stains your teeth. The mirror keeps score.
+scrolling|f|time|Your thumb scrolled the height of a skyscraper today. Give it a vacation.
+scrolling|f||Nothing happened online in the last 10 minutes that you need. Promise.
+scrolling|f|sleep|"Just one more video" at midnight is the "just one more drink" of phones.
+scrolling|s|time|Four hours of strangers' lives. How's yours going?
+scrolling|s||Great news: you now know what a stranger ate for lunch. Huge.
+scrolling|s|mind|Comparing your behind-the-scenes to everyone's highlight reel. Very healthy.
+scrolling|v|time|Watched 200 videos about productivity. Did zero things. Legend.
+scrolling|v|family|Your kid is talking to you right now. The algorithm can wait, champ.
+scrolling|t||The feed never ends. That's the design, not an accident.
+scrolling|t|sleep|Late-night scrolling wrecks your sleep, and bad sleep makes every craving stronger.
+scrolling|t|kids,family|The people next to you want your attention. Your phone just wants your time.
+scrolling|t|mind|Heavy social media use is linked to anxiety and low mood. Notice how you feel after.
+food|f|looks|That family-size bag of chips was not meant for a family of one.
+food|s|health|Eating standing at the fridge at midnight. Peak self-care.
+food|v|looks|Third dessert? Bold. Your jeans have filed a complaint.
+food|t|mind|Eating to numb feelings works for five minutes. The feelings wait for you.
+food|t|health|Are you hungry, or bored, stressed or tired? Hunger can wait 10 minutes. The others won't go away with food.
+any|f||Future you is watching this moment. Give them a good story.
+any|f||Plot twist: you close the app, drink some water, and win tonight.
+any|s||Sure, give in. The urge has always kept its promises, right?
+any|s||Ah yes, the classic "I'll start Monday." Monday has been very patient.
+any|v||You're smarter than this urge. Act like it, dummy.
+any|v||The urge thinks it's smarter than you. Prove it wrong, genius.
+any|t||Urges are waves. Ride this one for 15 minutes and watch it shrink.
+any|t||You're not weak for wanting it. You're strong every time you wait.
+any|t||Every time you say no, the next no gets easier. That's how brains rewire.
+any|t|family|Picture the person who loves you most watching you right now. What would they ask you to do?
+any|t|mind|Slips happen. Shame keeps you stuck; getting back up is the whole game.

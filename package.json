@@ -4,11 +4,12 @@
   "private": true,
   "description": "Buoy: a free, private companion for drinking less",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/cards.mjs && node scripts/build.mjs",
     "sync": "npm run build && npx cap sync",
     "android": "npm run sync && npx cap open android",
     "ios": "npm run sync && npx cap open ios",
-    "icons": "capacitor-assets generate --iconBackgroundColor '#0B7472' --splashBackgroundColor '#0B7472'"
+    "icons": "capacitor-assets generate --iconBackgroundColor '#0B7472' --splashBackgroundColor '#0B7472'",
+    "cards": "node scripts/cards.mjs"
   },
   "dependencies": {
     "@capacitor/android": "6.1.2",

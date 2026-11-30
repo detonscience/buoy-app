@@ -9,6 +9,7 @@ A free, private companion for drinking less. Set your number before the first dr
 | Path | What it is |
 | --- | --- |
 | `src/buoy.html` | The whole app in one file. The same file is published as the Claude artifact. |
+| `src/cards.txt` | The reality-check card deck, one card per line (`habit|tone|tags|text`). Run `npm run cards` to inline it into the app. |
 | `scripts/build.mjs` | Wraps `src/buoy.html` into `www/index.html` with the web-app manifest and offline support. |
 | `www/` | Installable web app (PWA): manifest, offline service worker, icons. |
 | `capacitor.config.json` | Native shell for Android and iOS. Adds real local notifications (night check-ins and a daily "set your number" reminder) through `@capacitor/local-notifications`. No server needed. |
