@@ -506,6 +506,34 @@ energy|f|looks|Neon-colored liquid that glows in the dark. Clearly made by natur
 energy|v|health|Three energy drinks before noon? Your heart called. It wants a lawyer.
 energy|v||Monster, Red Bull, Celsius, repeat. You're not tired, you're in caffeine debt, champ.
 energy|t|sleep|You're not lazy, you're sleep deprived. Energy drinks hide that, and the debt keeps growing.
+alcohol|t|mind,hangover|The worst hangover isn't the headache. It's the dread of checking your phone to see what you said.
+alcohol|t|mind,hangover|Blackouts mean your brain stopped recording. You were still talking, texting and driving decisions. You just weren't there for them.
+alcohol|t|love,hangover|"What did I say last night?" is a question nobody who stopped at their number has to ask.
+alcohol|t|family,hangover|Your family remembers last night even if you don't.
+alcohol|t|mind,hangover|Hangover anxiety is real: as alcohol wears off, your brain swings into overdrive. That dread isn't you, it's withdrawal.
+alcohol|t|mind,hangover|The shame spiral the morning after makes the next drink feel like relief. That's the trap. Break it today.
+alcohol|t|love,hangover|People have lost marriages over one night they can't even remember.
+alcohol|t|career,hangover|People have lost careers over one night they can't remember. The video remembers.
+alcohol|t|money,hangover|Some people wake up to a $500 bar tab, a lost phone and a cracked screen. The hangover was free.
+alcohol|t|hangover|You can lose your job, your partner, your license and your savings to drinking. The hangover is the only thing it gives back.
+alcohol|t|mind,hangover|Waking up and piecing together the night from receipts and texts is not a fun puzzle. It's a warning.
+alcohol|t|family,hangover|Apologizing for things you don't remember doing. Nobody should have to live like that, including you.
+alcohol|t|hangover|A hangover is your body poisoned and dehydrated, with a side of regret.
+alcohol|s|hangover|Nothing beats waking up with a headache, a dry mouth and a mystery bruise. Living your best life.
+alcohol|s|love,hangover|Can't wait to scroll through the texts you sent your ex at 2 AM. Should be a great read.
+alcohol|s|mind,hangover|Love that feeling where everyone at the party probably hates you now. Totally worth $60.
+alcohol|s|hangover|"I'm never drinking again." See you Friday.
+alcohol|s|time,hangover|Spent Sunday in a dark room hating yourself? Peak weekend.
+alcohol|f|hangover|Your hangover has a hangover.
+alcohol|f|mind,hangover|Last night you were the life of the party. This morning you're the ghost of it.
+alcohol|f|hangover|Your mouth tastes like a carpet from a bowling alley.
+alcohol|f|love,hangover|Your group chat has 47 new messages and you're scared of every single one.
+alcohol|v|hangover|Lost your keys, your wallet, your dignity and Saturday. Gained a headache. Great trade, champ.
+alcohol|v|love,hangover|You told your boss you loved them and cried in an Uber. Legendary night, dummy.
+alcohol|v|mind,hangover|"I don't remember" isn't a fun story. It's a confession, genius.
+alcohol|v|hangover|Traded everything you care about for a pounding head and a group chat apology tour. Smart.
+alcohol|t|health,hangover|Blackouts are a sign of dangerous drinking. Your blood alcohol got high enough to shut down memory.
+alcohol|t|mind,hangover|Each morning-after you swear "never again" and feel awful is your future self begging you. Listen this time.
 `/*CARDS-END*/;
 const CARDS = CARD_TXT.trim().split('\n').map(l => { const [h,t,tags,...rest] = l.split('|'); return [h, t, rest.join('|'), tags ? tags.split(',') : []]; });
 let lastCard = -1;
@@ -1114,6 +1142,21 @@ function help(){
     </section>`;
 }
 
+/* ---------- morning after a night over plan ---------- */
+function morningAfter(){
+  const last = S.sessions[S.sessions.length-1];
+  if(!last || last.count <= last.limit || S.lastMorning === last.start) return;
+  const hrs = (Date.now() - last.end)/3600e3, h = new Date().getHours();
+  if(hrs < 4 || hrs > 20 || h < 6 || h > 14) return;
+  S.lastMorning = last.start; save();
+  const pool = CARDS.filter(c => c[3].includes('hangover') && (S.settings.tones||['t']).includes(c[1]));
+  const c = pool.length ? pool[Math.floor(Math.random()*pool.length)] : CARDS.find(c=>c[3].includes('hangover'));
+  modal(`${buddy(`<p><b>Morning.</b> Last night was ${fmtN(last.count)} drinks on a plan of ${last.limit}. No lecture. Just one honest card, then water and food.</p>`,'care')}
+    ${cardHTML(c,{next:false})}
+    <p class="small muted">Feeling shaky, sweaty or panicky after heavy drinking? That can be withdrawal. See the Help tab.</p>
+    <button class="btn block" id="maok">Today's a fresh start</button>`, m => { m.querySelector('#maok').onclick = closeModal; });
+}
+
 /* ---------- first-launch quiz ---------- */
 function quiz(step){
   const P = S.profile = S.profile || { stakes:[], when:[] };
@@ -1157,5 +1200,6 @@ document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => go(b
 render();
 Native.scheduleDaily(S.settings.nudge);
 if(!(S.profile && S.profile.done)) quiz(0);
+else morningAfter();
 })();
 </script>
