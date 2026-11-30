@@ -1,5 +1,5 @@
 {
-  "appId": "app.buoy.companion",
+  "appId": "com.detonscience.buoy",
   "appName": "Buoy",
   "webDir": "www",
   "plugins": {

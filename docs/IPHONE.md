@@ -4,8 +4,8 @@ GitHub builds the iPhone app on a Mac in the cloud and sends it to TestFlight. Y
 
 ## 1. Register the app with Apple
 
-1. Go to [Identifiers](https://developer.apple.com/account/resources/identifiers/list), add an **App ID**, and set the Bundle ID to `app.buoy.companion` (explicit). Tick **Push Notifications** only if asked; Buoy's reminders are local, so they don't need it.
-2. In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **+ > New App**: platform iOS, name **Buoy** (if taken, try "Buoy: Drink Less"), bundle ID `app.buoy.companion`, SKU `buoy`.
+1. Go to [Identifiers](https://developer.apple.com/account/resources/identifiers/list), add an **App ID**, and set the Bundle ID to `com.detonscience.buoy` (explicit). Tick **Push Notifications** only if asked; Buoy's reminders are local, so they don't need it.
+2. In [App Store Connect](https://appstoreconnect.apple.com/apps), choose **+ > New App**: platform iOS, name **Buoy: Drink Less**, bundle ID `com.detonscience.buoy`, SKU `buoy`.
 
 ## 2. Make an API key so GitHub can sign and upload
 
