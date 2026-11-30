@@ -148,6 +148,7 @@ input[type=number],input[type=time]{font:inherit;color:var(--ink);background:var
 .rc[data-tone=s]{--rc-bg:color-mix(in srgb,var(--within) 30%,var(--surface))}
 .rc[data-tone=t]{--rc-bg:color-mix(in srgb,var(--over) 24%,var(--surface))}
 .rc[data-tone=v]{--rc-bg:var(--ink);color:var(--bg)}
+.rc[data-tone=g]{--rc-bg:color-mix(in srgb,var(--dry) 22%,var(--surface));box-shadow:inset 0 0 0 2px var(--dry)}
 .rc[data-tone=v] .tone,.rc[data-tone=v] .rcnext{background:var(--over);color:var(--sos-ink)}
 .rc[data-tone=v] .hab,.rc[data-tone=v] .muted{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
 .quiz h2{font-size:1.5rem}
@@ -181,7 +182,7 @@ input[type=number],input[type=time]{font:inherit;color:var(--ink);background:var
 /* ---------- storage ---------- */
 const KEY = 'buoy.v1';
 const DEFAULT = {
-  settings:{ region:'US', limit:3, paceMin:60, checkinMin:30, dryGoal:2, chime:true, baseline:null, price:6, currency:'$', nudge:'17:00', half:false, habits:['alcohol'], tones:['f','s','t'] },
+  settings:{ region:'US', limit:3, paceMin:60, checkinMin:30, dryGoal:2, chime:true, baseline:null, price:6, currency:'$', nudge:'17:00', half:false, habits:['alcohol'], tones:['g','f','s','t'] },
   reasons:[], drinks:[], sessions:[], urges:[], active:null, started:Date.now()
 };
 let S;
@@ -189,6 +190,7 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ S = null; }
 if(!S){ S = JSON.parse(JSON.stringify(DEFAULT)); }
 S.settings = Object.assign({}, DEFAULT.settings, S.settings||{});
 for (const k of ['reasons','drinks','sessions','urges']) if(!Array.isArray(S[k])) S[k]=[];
+if(!S.settings.upsideAdded){ S.settings.tones = [...new Set(['g', ...(S.settings.tones||[])])]; S.settings.upsideAdded = true; }
 if((S.settings.habits||[]).includes('drugs')) S.settings.habits = [...new Set(S.settings.habits.filter(h=>h!=='drugs').concat(['weed','opioids','stimulants']))];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 
@@ -247,7 +249,7 @@ const TIPS = [
 /* ---------- reality-check cards: roast the urge, never the person ---------- */
 const HABITS = { alcohol:'Drinking', weed:'Weed', nicotine:'Cigarettes & vaping', adderall:'Adderall misuse', energy:'Energy drinks', opioids:'Pills & opioids', stimulants:'Coke & meth', porn:'Porn', gambling:'Gambling', scrolling:'Scrolling', food:'Binge eating' };
 const DRUGS = ['weed','opioids','stimulants','adderall'];
-const TONES = { f:'Funny', s:'Sarcastic', t:'Tough love', v:'Savage' };
+const TONES = { g:'The upside', f:'Funny', s:'Sarcastic', t:'Tough love', v:'Savage' };
 const STAKES = { kids:'My kids', family:'My family', love:'My partner', career:'My job', money:'My money', health:'My health', driving:'I drive', legal:'Staying out of trouble', looks:'How I look', sleep:'My sleep', mind:'My mental health', time:'My time' };
 const WHEN = { bar:'At bars and parties', home:'Home alone', work:'After work', night:'Late at night', weekend:'Weekends', stress:'When stressed', bored:'When bored', social:'Around certain people' };
 const CARD_TXT = /*CARDS-START*/`
@@ -534,6 +536,52 @@ alcohol|v|mind,hangover|"I don't remember" isn't a fun story. It's a confession,
 alcohol|v|hangover|Traded everything you care about for a pounding head and a group chat apology tour. Smart.
 alcohol|t|health,hangover|Blackouts are a sign of dangerous drinking. Your blood alcohol got high enough to shut down memory.
 alcohol|t|mind,hangover|Each morning-after you swear "never again" and feel awful is your future self begging you. Listen this time.
+nicotine|v|looks,love|Smoker's breath: like kissing an ashtray that ate a diaper. Hot.
+nicotine|v|looks|Your breath smells like poop and a campfire had a baby. Mints aren't saving you, champ.
+nicotine|t|looks,health|Smokers get gum disease about twice as often as nonsmokers, and gum disease is a top reason people lose their teeth.
+nicotine|t|looks|Smoking stains teeth yellow and brown, and no whitening strip fixes gums that are pulling away.
+nicotine|s|love|Nothing says "kiss me" like breath that clears a room.
+nicotine|f|looks|Your dentist sees your X-rays and quietly starts planning a vacation on your bill.
+nicotine|t|health|Smoking dulls your taste and smell. Quit and food literally starts tasting better within days.
+nicotine|v|looks|Dentures at 45? Bold fashion choice, dummy.
+alcohol|g|money|Skip 4 beers a week and in a year you've saved about $1,500. That's a weekend trip somewhere warm.
+alcohol|g|health|Two weeks without heavy drinking and your sleep gets deeper, your skin clearer and your mood steadier.
+alcohol|g|looks|Cutting back on drinking often drops the bloating and puffiness within a few weeks. The mirror notices.
+alcohol|g|kids,family|Sober Saturday mornings: pancakes, the park, actually being there. Your kids will remember those.
+alcohol|g|love|A clear-headed date night where you remember every word. That's the good stuff.
+alcohol|g|career|Show up sharp every Monday and people start noticing. Promotions go to the person who's always there.
+alcohol|g|time|No hangover means you get your whole Saturday back. That's 52 extra days a year.
+alcohol|g|health|A month off alcohol can lower blood pressure and liver fat. Your body bounces back fast.
+alcohol|g|mind|Waking up with zero dread, zero "what did I say?" Just peace. That's what you're buying.
+alcohol|g|driving|Driving home yourself, every time, with nothing to worry about. Freedom.
+weed|g|mind|A few weeks off weed and many people notice sharper memory, more energy and wild, vivid dreams.
+weed|g|money|$60 a week back in your pocket is over $3,000 a year. Gym, gear, a trip. Your call.
+weed|g|career|Clear head, real motivation, and the projects you keep putting off finally get done.
+nicotine|g|health|Quit smoking and your lungs start clearing within weeks. Climbing stairs stops feeling like a mountain.
+nicotine|g|money|A pack a day is over $3,500 a year. That's a used car, a vacation, or a real emergency fund.
+nicotine|g|looks|Fresh breath, whiter teeth, clothes that smell like you. People notice.
+nicotine|g|love|Kissable breath. Seriously, that's a selling point.
+nicotine|g|kids|Being around for your kids' graduations, weddings and grandkids. That's the trade.
+adderall|g|sleep|Real sleep makes you smarter than any pill. Eight hours beats a pill at 2 AM every time.
+adderall|g|health|A calm heartbeat, a normal appetite and no crash. Your body likes you more already.
+energy|g|sleep|Cut the afternoon energy drink and you fall asleep faster, wake up rested, and need less caffeine overall.
+energy|g|money|Skip two cans a day and that's about $3,000 a year. Plus your teeth thank you.
+energy|g|health|Swap one energy drink for water and a 10-minute walk. Same lift, no crash, no racing heart.
+porn|g|love|Real connection with a real person beats any screen. It's also way more fun.
+porn|g|time|Take back an hour a day and that's 365 hours a year. Learn guitar, get fit, build something.
+porn|g|mind|People who quit often report more confidence, more energy and less shame. Worth trying for 30 days.
+gambling|g|money|Put every bet you skip into a savings account. Watch a number that only goes up for once.
+gambling|g|family|Paying rent on time and never having to explain where the money went. That's real peace of mind.
+drugs|g|mind|Waking up clear, remembering your weekend, and feeling like yourself again. That's the prize.
+drugs|g|family|Getting your family's trust back is slow. It's also one of the best feelings there is.
+scrolling|g|time|Put the phone in another room for an hour and you'll be shocked how long an hour actually is.
+scrolling|g|sleep|No phone in bed means falling asleep faster and waking up less tired.
+food|g|health|Pause 10 minutes before a binge and you'll often find the urge was boredom or stress, not hunger.
+any|g||Every urge you ride out makes the next one smaller. You're building something here.
+any|g|money|Add up what your habit costs in a year. Now picture spending it on something that makes you proud.
+any|g|mind|One year from now, you could be the person who used to struggle with this. Start that story today.
+any|g|family|The people who love you get the real you back. That's the best gift you can give them.
+any|g|health|Your body heals faster than you think. Give it a few weeks and it starts paying you back.
 `/*CARDS-END*/;
 const CARDS = CARD_TXT.trim().split('\n').map(l => { const [h,t,tags,...rest] = l.split('|'); return [h, t, rest.join('|'), tags ? tags.split(',') : []]; });
 let lastCard = -1;
@@ -1009,7 +1057,8 @@ function progress(){
     : `<section class="card"><div class="row between"><h3>Saved since you started</h3><span class="small muted">vs ${b} a week</span></div>
         <div class="save3"><div class="stat"><div class="v num">${Math.round(avoided)}</div><div class="small muted">drinks skipped</div></div>
         <div class="stat"><div class="v num">${cur}${Math.round(avoided*(+S.settings.price||0))}</div><div class="small muted">money kept</div></div>
-        <div class="stat"><div class="v num">${(Math.round(avoided*150/100)*100).toLocaleString()}</div><div class="small muted">calories skipped</div></div></div></section>`;
+        <div class="stat"><div class="v num">${(Math.round(avoided*150/100)*100).toLocaleString()}</div><div class="small muted">calories skipped</div></div></div>
+        ${buysLine(avoided*(+S.settings.price||0), avoided)}</section>`;
   const recent = S.drinks.slice(-5).reverse();
   return `
     ${buddy(empty ? `<p>Your story starts today. Every day without a drink turns green here, and every night you keep your plan turns gold.</p>` : streak>0 ? `<p><b>${streak} drink-free day${streak>1?'s':''}</b> in a row, counting today. Look at you.</p>` : `<p>You've kept your plan on <b>${kept}</b> night${kept===1?'':'s'} so far. That's the muscle we're building.</p>`, empty?'calm':'proud')}
@@ -1030,6 +1079,13 @@ function progress(){
     ${topTrig.length?`<section class="card"><h3>What sets off your cravings</h3><div class="list">${topTrig.map(([t,c])=>`<div><span>${esc(t)}</span><span class="num muted">${c}×</span></div>`).join('')}</div><p class="small muted">Knowing your triggers lets you plan around them: eat before a stressful evening, bring your own alcohol-free drinks, leave a party at a set time.</p></section>`:''}
     ${S.sessions.length?`<section class="card"><h3>Recent nights</h3><div class="list">${S.sessions.slice(-6).reverse().map(s=>`<div><span>${new Date(s.start).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'})}</span><span class="num">${fmtN(s.count)} / ${s.limit} ${s.count<=s.limit?'<span class="pill ok">kept</span>':'<span class="pill over">over</span>'}</span></div>`).join('')}</div></section>`:''}
     ${recent.length?`<section class="card"><h3>Last drinks logged</h3><div class="list">${recent.map((d,i)=>`<div><span>${amt(d)<1?'Half ':''}${TYPES[d.type].name} · ${new Date(d.t).toLocaleDateString([], {weekday:'short'})} ${fmtTime(d.t)}</span><button class="linkish small" data-rm="${S.drinks.length-1-i}">Remove</button></div>`).join('')}</div></section>`:''}`;
+}
+function buysLine(money, drinks){
+  const cur = esc(S.settings.currency||'');
+  const items = [[15,'a movie ticket and popcorn'],[40,'a nice dinner out'],[80,'new running shoes'],[150,'a concert ticket'],[300,'a weekend getaway'],[600,'a new phone'],[1500,'a week-long vacation'],[3000,'a solid emergency fund']];
+  const it = items.filter(([v])=>money>=v).pop();
+  const yr = S.settings.baseline ? Math.round(S.settings.baseline*0.5*52*(+S.settings.price||0)) : 0;
+  return `<p class="small">${it ? `That's already enough for <b>${it[1]}</b>.` : 'Keep going. Your first reward is close.'}${yr ? ` Halve your usual week for a year and you keep about <b>${cur}${yr.toLocaleString()}</b>.` : ''}</p>`;
 }
 function bindProgress(){
   const g = document.getElementById('goset'); if(g) g.onclick = () => go('why');
@@ -1164,7 +1220,7 @@ function quiz(step){
     { key:'habits', title:'What do you want to cut back on?', sub:'Pick as many as you like. Buoy tracks drinks, and its cards and craving timer cover all of these.', opts:HABITS, src:()=>S.settings.habits, set:v=>S.settings.habits=v, min:1 },
     { key:'stakes', title:'What would you hate to lose?', sub:'Your cards will hit on what matters most to you.', opts:STAKES, src:()=>P.stakes, set:v=>P.stakes=v, min:0 },
     { key:'when', title:'When does the urge usually hit?', sub:'Buoy will time your daily reminder around it.', opts:WHEN, src:()=>P.when, set:v=>P.when=v, min:0 },
-    { key:'tones', title:'How should Buoy talk to you?', sub:'Savage cards roast your choices hard (never your worth). Change this anytime in My why.', opts:Object.fromEntries(Object.entries(TONES).map(([k,v])=>[k, v + ({f:': jokes',s:': eye-rolls',t:': straight facts',v:': no mercy'}[k])])), src:()=>S.settings.tones, set:v=>S.settings.tones=v, min:1 }
+    { key:'tones', title:'How should Buoy talk to you?', sub:'Savage cards roast your choices hard (never your worth). Change this anytime in My why.', opts:Object.fromEntries(Object.entries(TONES).map(([k,v])=>[k, v + ({g:': what you get instead',f:': jokes',s:': eye-rolls',t:': straight facts',v:': no mercy'}[k])])), src:()=>S.settings.tones, set:v=>S.settings.tones=v, min:1 }
   ];
   const st = steps[step]; let sel = new Set(st.src()||[]);
   modal(`<div class="quiz" style="display:flex;flex-direction:column;gap:14px">
