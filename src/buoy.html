@@ -245,8 +245,8 @@ const TIPS = [
   ["The craving is a wave, not an order.", "Name it: “I'm having an urge.” Then watch it rise and fall."]
 ];
 /* ---------- reality-check cards: roast the urge, never the person ---------- */
-const HABITS = { alcohol:'Drinking', weed:'Weed', opioids:'Pills & opioids', stimulants:'Coke & stimulants', porn:'Porn', gambling:'Gambling', nicotine:'Smoking & vaping', scrolling:'Scrolling', food:'Binge eating' };
-const DRUGS = ['weed','opioids','stimulants'];
+const HABITS = { alcohol:'Drinking', weed:'Weed', nicotine:'Cigarettes & vaping', adderall:'Adderall misuse', energy:'Energy drinks', opioids:'Pills & opioids', stimulants:'Coke & meth', porn:'Porn', gambling:'Gambling', scrolling:'Scrolling', food:'Binge eating' };
+const DRUGS = ['weed','opioids','stimulants','adderall'];
 const TONES = { f:'Funny', s:'Sarcastic', t:'Tough love', v:'Savage' };
 const STAKES = { kids:'My kids', family:'My family', love:'My partner', career:'My job', money:'My money', health:'My health', driving:'I drive', legal:'Staying out of trouble', looks:'How I look', sleep:'My sleep', mind:'My mental health', time:'My time' };
 const WHEN = { bar:'At bars and parties', home:'Home alone', work:'After work', night:'Late at night', weekend:'Weekends', stress:'When stressed', bored:'When bored', social:'Around certain people' };
@@ -447,6 +447,65 @@ any|t||You're not weak for wanting it. You're strong every time you wait.
 any|t||Every time you say no, the next no gets easier. That's how brains rewire.
 any|t|family|Picture the person who loves you most watching you right now. What would they ask you to do?
 any|t|mind|Slips happen. Shame keeps you stuck; getting back up is the whole game.
+weed|t|mind|Daily use of high-strength weed is linked to a much higher risk of psychosis. Today's weed is far stronger than it was 30 years ago.
+weed|t|mind|About 3 in 10 people who use weed develop cannabis use disorder. "It's not addictive" is a myth.
+weed|t|health|Smoking weed irritates your lungs like any smoke: coughing, phlegm, bronchitis.
+weed|t|health|Studies link regular weed use to higher risk of heart attack and stroke, even in younger adults.
+weed|t|mind|If you started young, weed hits a still-developing brain. Memory and focus can take the hit.
+weed|t|driving,legal|Weed slows your reaction time and judgment behind the wheel. "I drive better high" is how crashes start.
+weed|s|mind|Can't eat, sleep or relax without it? Sounds super chill and not at all like dependence.
+weed|s|money|Dispensary loyalty points: the only rewards program you should be worried about winning.
+weed|f|mind|You've said "wait, what was I saying?" more times today than actual sentences.
+weed|f|looks|Red eyes, couch dent, Cheeto fingers. A strong look.
+weed|v|career|Your five-year plan is "roll another one." Visionary stuff.
+weed|v|time|Another day lost to the couch. The couch is thriving. You, less so.
+weed|t|sleep|Weed can cut REM sleep, the dreaming sleep your brain needs to process the day.
+weed|t|kids|Edibles look like candy. Kids end up in the ER every year from eating them.
+nicotine|t|health|Cigarette smoke has about 7,000 chemicals, and around 70 of them cause cancer.
+nicotine|t|health|Smokers lose about 10 years of life on average. That's a decade of birthdays.
+nicotine|t|health|Smoking is the leading cause of preventable death worldwide. Not a fun record to help set.
+nicotine|t|kids|Secondhand smoke raises kids' risk of asthma, ear infections and sudden infant death.
+nicotine|t|health|20 minutes after your last cigarette, your heart rate starts dropping. Your body starts healing fast.
+nicotine|t|health|A year after quitting, your extra risk of heart disease drops by about half.
+nicotine|t|love|Smoking damages blood vessels everywhere, including the ones you'd rather keep working in the bedroom.
+nicotine|t|health|Smoking causes COPD: slowly losing the ability to breathe. There's no cure.
+nicotine|t|health|Vapes deliver a lot of nicotine fast. Some pods hold about as much as a pack of cigarettes.
+nicotine|s|looks|Yellow fingers and gray skin. Smoking really is the beauty secret nobody asked for.
+nicotine|s|health|Nothing says "free spirit" like planning your whole day around smoke breaks.
+nicotine|f|time|You spend about 10 days a year on smoke breaks. That's a vacation, but outside a back door.
+nicotine|f|looks|Your clothes, car and hair all smell like a campfire made of bad decisions.
+nicotine|v|health|Paying a company to slowly take your breath away, and not in the romantic way. Nice one.
+nicotine|v|money|You've basically funded a tobacco executive's boat. Proud?
+nicotine|v||Hiding a vape in your sleeve like you're 14. Adulting at its finest.
+adderall|t|health|Adderall misuse pushes your heart rate and blood pressure up. Mix it with alcohol or energy drinks and the risk climbs.
+adderall|t|health|Fake "Adderall" sold online or by friends has been found to contain meth and fentanyl.
+adderall|t|legal|Adderall is a Schedule II drug. Selling or even sharing your prescription can be a felony.
+adderall|t|mind|In people without ADHD, Adderall mostly makes you feel smarter. Studies show it barely improves actual test scores.
+adderall|t|mind|High doses can cause anxiety, paranoia and even psychosis.
+adderall|t|sleep|Popping a pill to stay up studying wrecks your sleep, and sleep is when your brain stores what you studied.
+adderall|t|mind|The crash after misuse brings exhaustion and low mood. Many people take more to escape it. That's how dependence starts.
+adderall|t|health|Appetite loss isn't a bonus. Not eating while wired is hard on your heart and your mood.
+adderall|s|career|Nothing screams productivity like reorganizing your desk for four hours on a pill.
+adderall|s|mind|Jaw clenched, heart pounding, checking your pulse. Totally "just focusing."
+adderall|f|time|You took Adderall to study and then cleaned your whole kitchen with a toothbrush.
+adderall|v|career|Needing a pill to answer emails? Big brain energy, genius.
+adderall|v|health|Heart racing at 2 AM, wide awake, assignment still not done. Top-tier plan, dummy.
+adderall|t|health|If you have a prescription, take it exactly as prescribed. If you don't, you don't know what it's doing to your heart.
+energy|t|health|Many energy drinks pack 200 to 300 mg of caffeine in one can. Healthy adults are advised to stay under about 400 mg a day, total.
+energy|t|health|Too much caffeine can cause a racing heart, palpitations, shakiness and chest pain. People do end up in the ER.
+energy|t|health|Mixing energy drinks with alcohol makes you feel less drunk than you are, so people drink more and take more risks.
+energy|t|sleep|Caffeine stays in your body for hours. A 4 PM energy drink is still keeping you up at midnight.
+energy|t|health|A big can of regular energy drink can have over 50 g of sugar. That's more than a full day's recommended limit.
+energy|t|kids|Pediatricians say kids and teens shouldn't have energy drinks at all.
+energy|t|mind|Daily energy drinks can turn into dependence: headaches, fog and crankiness until the next can.
+energy|t|health|Energy drinks are acidic and sugary. Your teeth are dissolving a little with every sip.
+energy|s|sleep|Wired at 2 AM, exhausted at 2 PM, chugging a can at 3 PM. Perfect system.
+energy|s|money|$4 a can, twice a day, is about $3,000 a year to feel jittery. Great deal.
+energy|f|health|Your heart is beating like a drum solo at a metal concert. Over a beverage.
+energy|f|looks|Neon-colored liquid that glows in the dark. Clearly made by nature.
+energy|v|health|Three energy drinks before noon? Your heart called. It wants a lawyer.
+energy|v||Monster, Red Bull, Celsius, repeat. You're not tired, you're in caffeine debt, champ.
+energy|t|sleep|You're not lazy, you're sleep deprived. Energy drinks hide that, and the debt keeps growing.
 `/*CARDS-END*/;
 const CARDS = CARD_TXT.trim().split('\n').map(l => { const [h,t,tags,...rest] = l.split('|'); return [h, t, rest.join('|'), tags ? tags.split(',') : []]; });
 let lastCard = -1;
