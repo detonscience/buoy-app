@@ -143,6 +143,18 @@ input[type=number],input[type=time]{font:inherit;color:var(--ink);background:var
 .promise{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .promise div{background:var(--surface-2);border-radius:14px;padding:12px;font-size:.9rem}
 .promise b{display:block;font-family:var(--display);font-size:1rem}
+.rc{position:relative;border-radius:var(--r);padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px;background:var(--rc-bg);color:var(--ink);overflow:hidden}
+.rc[data-tone=f]{--rc-bg:var(--accent-soft)}
+.rc[data-tone=s]{--rc-bg:color-mix(in srgb,var(--within) 30%,var(--surface))}
+.rc[data-tone=t]{--rc-bg:color-mix(in srgb,var(--over) 24%,var(--surface))}
+.rc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rc .tone{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;background:var(--surface);border-radius:999px;padding:3px 9px}
+.rc .hab{font-size:.75rem;color:var(--muted);font-weight:700}
+.rc q{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.2;quotes:none;text-wrap:balance}
+.rc .rcfoot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rc .rcnext{border:0;background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem}
+@media (prefers-reduced-motion: no-preference){.rc.flip{animation:flip .35s ease}}
+@keyframes flip{from{transform:rotateX(70deg);opacity:.2}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){.bob{animation:none}}
 </style>
 
@@ -164,7 +176,7 @@ input[type=number],input[type=time]{font:inherit;color:var(--ink);background:var
 /* ---------- storage ---------- */
 const KEY = 'buoy.v1';
 const DEFAULT = {
-  settings:{ region:'US', limit:3, paceMin:60, checkinMin:30, dryGoal:2, chime:true, baseline:null, price:6, currency:'$', nudge:'17:00', half:false },
+  settings:{ region:'US', limit:3, paceMin:60, checkinMin:30, dryGoal:2, chime:true, baseline:null, price:6, currency:'$', nudge:'17:00', half:false, habits:['alcohol'], tones:['f','s','t'] },
   reasons:[], drinks:[], sessions:[], urges:[], active:null, started:Date.now()
 };
 let S;
@@ -226,6 +238,86 @@ const TIPS = [
   ["Smaller glasses and lighter drinks help.", "A 4% beer instead of a 7% IPA is almost half the alcohol."],
   ["The craving is a wave, not an order.", "Name it: “I'm having an urge.” Then watch it rise and fall."]
 ];
+/* ---------- reality-check cards: roast the urge, never the person ---------- */
+const HABITS = { alcohol:'Drinking', drugs:'Drugs', porn:'Porn', gambling:'Gambling', nicotine:'Nicotine', scrolling:'Scrolling' };
+const TONES = { f:'Funny', s:'Sarcastic', t:'Tough love' };
+const CARDS = [
+  ['alcohol','f','The 4th beer has never told a joke the 3rd beer didn’t already tell better.'],
+  ['alcohol','f','Your liver called. It’s not mad, just disappointed. Okay, it’s a little mad.'],
+  ['alcohol','f','Water has never once made anyone sing karaoke against their will.'],
+  ['alcohol','f','Drunk texting: because your ex really needed a 2 AM essay with no vowels.'],
+  ['alcohol','s','Yes, one more will definitely make tonight better. That’s worked every other time, right?'],
+  ['alcohol','s','Tomorrow-you loves cleaning up tonight-you’s mess. Said nobody, ever.'],
+  ['alcohol','s','Bold strategy: pay $9 to feel worse tomorrow.'],
+  ['alcohol','s','Ah, “just one more.” The most-told lie in bar history.'],
+  ['alcohol','t','The drink doesn’t care about you. It only wants the next one.'],
+  ['alcohol','t','You already know how this ends. You’ve seen this episode.'],
+  ['alcohol','t','“I deserve it” is the most expensive sentence you say.'],
+  ['alcohol','t','Nobody at the bar will remember you left early. Everybody remembers who couldn’t stop.'],
+  ['drugs','f','Real flex: remembering your weekend.'],
+  ['drugs','f','Your serotonin is not a bank account you can overdraw forever.'],
+  ['drugs','f','Your brain is not a group project. Stop letting strangers’ chemistry do the work.'],
+  ['drugs','s','Nothing says “I’ve got my life together” like checking your pockets for evidence.'],
+  ['drugs','s','Paranoia, an empty wallet and missed calls from Mom. What a bundle deal.'],
+  ['drugs','s','Sure, mix it with something else. What could possibly go wrong?'],
+  ['drugs','t','Every dealer’s business plan depends on you saying “just this once” again.'],
+  ['drugs','t','The high is borrowed. The comedown is the bill, with interest.'],
+  ['drugs','t','A bad batch doesn’t care how careful you thought you were.'],
+  ['drugs','t','If you need it to feel normal, it stopped being a party a while ago.'],
+  ['porn','f','Your browser history shouldn’t need a lawyer.'],
+  ['porn','f','Go outside. The graphics are incredible and it’s free.'],
+  ['porn','f','The internet will still be there in 20 minutes. Go for a walk first.'],
+  ['porn','s','Seven tabs open and somehow still not satisfied. Classic.'],
+  ['porn','s','Nothing builds confidence like hiding your screen from everyone you love.'],
+  ['porn','s','Great use of an hour. You’ll definitely feel amazing afterwards.'],
+  ['porn','t','It’s made by companies paid to keep you clicking, not to make your life better.'],
+  ['porn','t','Every session trains your brain to need more and feel less.'],
+  ['porn','t','Real connection is harder. That’s why it’s worth more.'],
+  ['porn','t','Bored, lonely, stressed or tired? Fix that instead. This won’t.'],
+  ['gambling','f','Want a guaranteed return? Put the bet in a jar. You win every time.'],
+  ['gambling','f','The slot machine has no memory, and no feelings for you either.'],
+  ['gambling','s','“One more to win it back.” The casino’s favorite sentence.'],
+  ['gambling','s','Flashing lights and free drinks. Clearly a sound investment strategy.'],
+  ['gambling','t','The house doesn’t need luck. It has math. You’re paying for the building.'],
+  ['gambling','t','Chasing losses is how small losses become life-changing ones.'],
+  ['gambling','t','Sportsbooks limit people who win. Think about who they keep.'],
+  ['nicotine','f','Your vape flavor is called Blue Razz Ice. Your lungs would like a word.'],
+  ['nicotine','f','You pay a company to make you anxious until you pay them again. Great deal.'],
+  ['nicotine','s','Nothing relaxes you like a craving you didn’t have before you started.'],
+  ['nicotine','t','The “stress relief” is just relief from the withdrawal it caused.'],
+  ['nicotine','t','A craving lasts about 5 minutes. You can outlast 5 minutes.'],
+  ['scrolling','f','Your thumb scrolled the height of a skyscraper today. Give it a vacation.'],
+  ['scrolling','f','Nothing happened online in the last 10 minutes that you need. Promise.'],
+  ['scrolling','s','Four hours of strangers’ lives. How’s yours going?'],
+  ['scrolling','s','Great news: you now know what a stranger ate for lunch. Huge.'],
+  ['scrolling','t','The feed never ends. That’s the design, not an accident.'],
+  ['any','f','Future you is watching this moment. Give them a good story.'],
+  ['any','s','Sure, give in. The urge has always kept its promises, right?'],
+  ['any','t','Urges are waves. Ride this one for 15 minutes and watch it shrink.'],
+  ['any','t','You’re not weak for wanting it. You’re strong every time you wait.']
+];
+let lastCard = -1;
+function drawCard(habitsOverride, tonesOverride){
+  const hs = habitsOverride || S.settings.habits || ['alcohol'];
+  const ts = tonesOverride || (S.settings.tones && S.settings.tones.length ? S.settings.tones : ['f']);
+  let pool = CARDS.map((c,i)=>[c,i]).filter(([c]) => (hs.includes(c[0]) || c[0]==='any') && ts.includes(c[1]));
+  if(!pool.length) pool = CARDS.map((c,i)=>[c,i]).filter(([c]) => c[0]==='any');
+  if(pool.length > 1) pool = pool.filter(([,i]) => i !== lastCard);
+  const [c,i] = pool[Math.floor(Math.random()*pool.length)]; lastCard = i; return c;
+}
+const cardHTML = (c, opts={}) => `<section class="rc" data-tone="${c[1]}" aria-live="polite">
+  <div class="top"><span class="tone">${TONES[c[1]]}</span><span class="hab">${c[0]==='any'?'Any urge':HABITS[c[0]]}</span></div>
+  <q>${c[2]}</q>
+  ${opts.next===false?'':`<div class="rcfoot"><span class="small muted">Reality check</span><button class="rcnext" data-rcnext="${opts.key||''}">Next card</button></div>`}
+</section>`;
+function bindCards(root=document){
+  root.querySelectorAll('[data-rcnext]').forEach(b => b.onclick = () => {
+    const key = b.dataset.rcnext; const hs = key==='alcohol' ? ['alcohol'] : null;
+    const el = b.closest('.rc'); const c = drawCard(hs);
+    const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(c, {key});
+    const nw = tmp.firstElementChild; nw.classList.add('flip'); el.replaceWith(nw); bindCards(nw.parentElement);
+  });
+}
 const tipOfDay = () => { const k = dayKey(Date.now()); let h = 0; for(const c of k) h = (h*31 + c.charCodeAt(0)) >>> 0; return TIPS[h % TIPS.length]; };
 
 /* ---------- drink math ---------- */
@@ -347,6 +439,7 @@ function tonight(){
         <button class="btn block" id="start">Start my night</button>
       </section>
       <section class="tip"><p class="label">Today's tip</p><h3>${tipOfDay()[0]}</h3><p class="small">${tipOfDay()[1]}</p></section>
+      ${cardHTML(drawCard())}
       <section class="card">
         <details>
           <summary><h3>Log a drink without a plan</h3></summary>
@@ -397,6 +490,7 @@ function tonight(){
         <button class="linkish small" id="wait10">Wait 10 minutes first</button>
       </div>
     </section>
+    ${(at||over)?cardHTML(drawCard(['alcohol']), {key:'alcohol'}):''}
     <section class="card">
       <div class="row"><button class="btn soft" id="ride" style="flex:1">Ride out an urge</button><button class="btn ghost" id="end" style="flex:1">End my night</button></div>
     </section>`;
@@ -442,6 +536,7 @@ function logDrink(type){
     chime();
     modal(`${buddy(`<p><b>That's your ${a.limit}.</b> You set this number with a clear head, and you just kept it.</p>`, 'proud')}
       ${S.reasons.length?`<p class="notice">${reasonLine()}</p>`:''}
+      ${cardHTML(drawCard(['alcohol']), {next:false})}
       <p class="muted small">Enjoy this one slowly. When it's done, the urge for another usually peaks and passes within 10 to 15 minutes. Pick what you'll do next:</p>
       <button class="btn block" data-a="ride">Ride out the urge with me</button>
       <button class="btn soft block" data-a="swap">Switch to water or alcohol-free</button>
@@ -452,6 +547,7 @@ function logDrink(type){
       });
   } else if(n > a.limit){
     modal(`${buddy(`<p>Logged. You're ${fmtN(n-a.limit)} over the plan you made earlier. No shame, I just want you to have the full picture.</p>`, 'care')}
+      ${cardHTML(drawCard(['alcohol'], (S.settings.tones||[]).filter(t=>t!=='f').length ? (S.settings.tones||[]).filter(t=>t!=='f') : null), {next:false})}
       <p class="muted small">Before the next one, try a 10-minute pause. If you still want it after, it's your call.</p>
       <button class="btn block" data-a="ride">Pause 10 minutes with me</button>
       <button class="btn ghost block" data-a="ok">Got it</button>`, m => {
@@ -518,7 +614,8 @@ function craving(){
       <div class="wave"><canvas id="wavecv"></canvas>
         <div class="over"><div class="breath" id="breath">Breathe in</div><div class="timer num" id="utime">--:--</div><p class="small" id="uguide" style="max-width:34ch">${GUIDE[0]}</p></div>
       </div>
-      <div class="row"><button class="btn ghost" id="ustop" style="flex:1">I'm through it</button></div>`;
+      <div class="row"><button class="btn ghost" id="ustop" style="flex:1">I'm through it</button></div>
+      ${cardHTML(drawCard(U.habit && U.habit!=='other' ? [U.habit] : null))}`;
   }
   if(U && U.done){
     return `
@@ -531,8 +628,11 @@ function craving(){
       </section>`;
   }
   return `
+    ${cardHTML(drawCard())}
     ${buddy(`<p><b>Craving right now?</b> That's normal and it will pass. Most urges peak and fade within 20 minutes. Let's ride it out.</p>`)}
     <section class="card">
+      <p class="label">What's the urge?</p>
+      <div class="chips" id="uhab">${[...Object.entries(HABITS),['other','Something else']].map(([k,v],i)=>`<button class="chip" data-h="${k}" aria-pressed="${k===(S.settings.habits||['alcohol'])[0]}">${v}</button>`).join('')}</div>
       <p class="label">How strong is it? (0 to 10)</p>
       <div class="scale" id="before">${[...Array(11)].map((_,i)=>`<button aria-pressed="false" data-v="${i}">${i}</button>`).join('')}</div>
       <p class="label">What set it off? (optional)</p>
@@ -554,7 +654,7 @@ function craving(){
     </section>`;
 }
 function startUrge(min, fromDelay){
-  U = { start:Date.now(), dur:min*60e3, before: U && U.pendingBefore != null ? U.pendingBefore : null, triggers: U && U.pendingTrig || [], done:false, delay:!!fromDelay };
+  U = { start:Date.now(), dur:min*60e3, before: U && U.pendingBefore != null ? U.pendingBefore : null, triggers: U && U.pendingTrig || [], habit: U && U.pendingHabit || 'alcohol', done:false, delay:!!fromDelay };
   render();
 }
 let urgeTimer, raf;
@@ -600,16 +700,17 @@ function bindCraving(){
     let v=null; const btn = document.getElementById('usave');
     document.querySelectorAll('#after button').forEach(b => b.onclick = () => { document.querySelectorAll('#after button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); v=+b.dataset.v; btn.disabled=false; });
     btn.onclick = () => {
-      S.urges.push({t:U.start, mins:Math.round((Date.now()-U.start)/60e3), before:U.before, after:v, triggers:U.triggers}); save();
+      S.urges.push({t:U.start, mins:Math.round((Date.now()-U.start)/60e3), before:U.before, after:v, triggers:U.triggers, habit:U.habit}); save();
       const drop = U.before!=null ? U.before - v : null; U = null; render();
       toast(drop>0 ? `Craving dropped ${drop} points. You did that.` : 'Saved. Every ride counts.');
     };
     return;
   }
-  let before=null, trig=[];
+  let before=null, trig=[], uh=(S.settings.habits||['alcohol'])[0];
+  document.querySelectorAll('#uhab .chip').forEach(b => b.onclick = () => { document.querySelectorAll('#uhab .chip').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); uh=b.dataset.h; });
   document.querySelectorAll('#before button').forEach(b => b.onclick = () => { document.querySelectorAll('#before button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); before=+b.dataset.v; });
   document.querySelectorAll('#trig .chip').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed', on); trig = on ? [...trig, b.textContent] : trig.filter(x=>x!==b.textContent); });
-  document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { U = {pendingBefore:before, pendingTrig:trig}; startUrge(+b.dataset.min); });
+  document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { U = {pendingBefore:before, pendingTrig:trig, pendingHabit:uh}; startUrge(+b.dataset.min); });
 }
 function finishUrge(){
   clearInterval(urgeTimer); cancelAnimationFrame(raf); chime();
@@ -703,6 +804,15 @@ function why(){
       <button class="btn" id="addr">Add reason</button>
     </section>
     <section class="card">
+      <h3>Reality-check cards</h3>
+      <p class="small muted">Pick what you're working on. Cards roast the urge, never you.</p>
+      <p class="label">Habits</p>
+      <div class="chips" id="habs">${Object.entries(HABITS).map(([k,v])=>`<button class="chip" data-hab="${k}" aria-pressed="${(S.settings.habits||[]).includes(k)}">${v}</button>`).join('')}</div>
+      <p class="label">Tone</p>
+      <div class="chips" id="tones">${Object.entries(TONES).map(([k,v])=>`<button class="chip" data-tone="${k}" aria-pressed="${(S.settings.tones||[]).includes(k)}">${v}</button>`).join('')}</div>
+      ${cardHTML(drawCard())}
+    </section>
+    <section class="card">
       <h3>My settings</h3>
       <div class="row between small"><label for="region">Drink units for</label><select id="region" style="width:auto">${Object.entries(REGIONS).map(([k,v])=>`<option value="${k}" ${k===reg?'selected':''}>${v.name}</option>`).join('')}</select></div>
       <p class="small muted">One ${REGIONS[reg].unit.replace(/s$/,'')} = ${REGIONS[reg].g} g of pure alcohol. A 355 ml 5% beer is ${std('beer').toFixed(1)} ${REGIONS[reg].unit}.</p>
@@ -722,6 +832,9 @@ function why(){
 }
 function bindWhy(){
   const q=id=>document.getElementById(id);
+  const tog = (key, val, min1) => { const a = new Set(S.settings[key]||[]); a.has(val) ? a.delete(val) : a.add(val); if(min1 && !a.size) { toast('Keep at least one on'); return false; } S.settings[key]=[...a]; save(); return true; };
+  document.querySelectorAll('[data-hab]').forEach(b => b.onclick = () => { if(tog('habits', b.dataset.hab, true)) b.setAttribute('aria-pressed', S.settings.habits.includes(b.dataset.hab)); });
+  document.querySelectorAll('#tones [data-tone]').forEach(b => b.onclick = () => { if(tog('tones', b.dataset.tone, true)) b.setAttribute('aria-pressed', S.settings.tones.includes(b.dataset.tone)); });
   q('addr').onclick = () => { const v=q('reason').value.trim(); if(!v) return; S.reasons.push(v); save(); render(); toast('Saved. I’ll remind you when it matters.'); };
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ S.reasons.splice(+b.dataset.del,1); save(); render(); });
   q('region').onchange=e=>{ S.settings.region=e.target.value; save(); render(); };
@@ -787,7 +900,7 @@ function help(){
 const VIEWS = { tonight:[tonight,bindTonight], progress:[progress,bindProgress], craving:[craving,bindCraving], why:[why,bindWhy], help:[help,()=>{}] };
 function render(){
   clearInterval(paceTimer);
-  const [v,b] = VIEWS[tab]; app.innerHTML = v(); b();
+  const [v,b] = VIEWS[tab]; app.innerHTML = v(); b(); bindCards(app);
   document.querySelectorAll('nav.tabs button').forEach(x => x.dataset.tab===tab ? x.setAttribute('aria-current','page') : x.removeAttribute('aria-current'));
 }
 function go(t){ if(t!=='craving'){ clearInterval(urgeTimer); cancelAnimationFrame(raf); } tab=t; render(); scrollTo(0,0); }
