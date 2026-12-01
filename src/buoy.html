@@ -250,7 +250,7 @@ const TIPS = [
   ["The craving is a wave, not an order.", "Name it: “I'm having an urge.” Then watch it rise and fall."]
 ];
 /* ---------- reality-check cards: roast the urge, never the person ---------- */
-const HABITS = { alcohol:'Drinking', weed:'Weed', nicotine:'Cigarettes & vaping', adderall:'Adderall misuse', energy:'Energy drinks', opioids:'Pills & opioids', stimulants:'Coke & meth', porn:'Porn', gambling:'Gambling', scrolling:'Scrolling', food:'Binge eating' };
+const HABITS = { alcohol:'Drinking', weed:'Weed', nicotine:'Cigarettes & vaping', adderall:'Adderall misuse', energy:'Energy drinks', opioids:'Pills & opioids', stimulants:'Coke & meth', porn:'Porn', gambling:'Gambling', scrolling:'Doom scrolling & social media', food:'Binge eating' };
 const DRUGS = ['weed','opioids','stimulants','adderall'];
 const TONES = { g:'The upside', f:'Funny', s:'Sarcastic', t:'Tough love', v:'Savage', x:'Wake-up call' };
 const STAKES = { kids:'My kids', family:'My family', love:'My partner', career:'My job', money:'My money', health:'My health', driving:'I drive', legal:'Staying out of trouble', looks:'How I look', sleep:'My sleep', mind:'My mental health', time:'My time' };
@@ -776,6 +776,44 @@ alcohol|x|kids|Your son is 15. You find a bottle hidden in his room. You know ex
 alcohol|x|health|Freshman year. Your roommate passes out after a drinking game. Everyone says "let him sleep it off." In the morning, he isn't breathing.
 alcohol|x|family|Your mom drives four hours to bail you out. She doesn't yell. She just looks older than she did last month.
 alcohol|x|mind|You promised yourself just two. You wake up on the bathroom floor, no idea how you got home, and the shame hits harder than the headache.
+scrolling|v|mind|Your attention span is now shorter than the videos you're watching. Brain rot speedrun, any%.
+scrolling|v|time|You've watched 3 hours of strangers dancing and can't sit through a 20-minute show. Elite brain, champ.
+scrolling|v|mind|Skibidi this, sigma that. Your vocabulary is being written by 12-year-olds and an algorithm.
+scrolling|v|sleep|It's 3 AM and you're watching a guy pressure-wash a driveway. Living your best life, genius.
+scrolling|v|career|Your boss asked what you did today. "Watched 400 videos about being productive" isn't the flex you think it is.
+scrolling|v|love|Your date is talking and you're thinking about your feed. Romance is thriving, dummy.
+scrolling|s|mind|Love how you open the app to check one thing and wake up 90 minutes later with no memory. Great system.
+scrolling|s|time|"I'll just check notifications." Famous last words before losing your evening.
+scrolling|s|mind|Nothing calms anxiety like reading the worst news on earth for two hours straight in bed.
+scrolling|s|looks|Tech neck, phone thumb, dark circles. The social media glow-up nobody wanted.
+scrolling|s|love|Liking a stranger's vacation pics while ignoring your partner's texts. Relationship goals.
+scrolling|f|time|You've scrolled about the length of a marathon this month. Your thumb is in better shape than you are.
+scrolling|f|mind|Your brain right now: 40 open tabs, all playing different songs.
+scrolling|f|mind|The algorithm knows you better than your mom does. That's not a compliment.
+scrolling|f|sleep|Your phone's battery hits 1% before you do. Every night.
+scrolling|f|time|Screen time report: 7 hours. You: "That can't be right." It's right.
+scrolling|f||Your phone is the world's most expensive slot machine, and you pull the lever 100 times a day.
+scrolling|t|mind|Apps are designed by teams of engineers to keep you scrolling as long as possible. You're up against professionals.
+scrolling|t|mind|Endless short videos train your brain to crave constant novelty. Books, work and conversations start feeling "boring."
+scrolling|t|mind|Doomscrolling bad news raises anxiety and stress without making the world any better.
+scrolling|t|sleep|Blue light and an overstimulated brain delay sleep. Your 2 AM scroll costs you tomorrow's focus.
+scrolling|t|mind|Comparing your life to curated feeds is linked to lower self-esteem, especially for teens.
+scrolling|t|kids|Kids copy your screen habits. If they always see your face lit by a phone, that becomes normal.
+scrolling|t|time|Two hours a day on social media is about 30 full days a year. A whole month, gone to the feed.
+scrolling|t|career|Every "quick check" at work costs minutes to refocus. Ten checks a day and your best work never happens.
+scrolling|t|love|Phubbing, ignoring someone for your phone, is one of the most common complaints in modern relationships.
+scrolling|t|mind|If you reach for your phone the second you're bored, waiting in line, or on the toilet, it's a habit running you.
+scrolling|t|driving,legal|Scrolling while driving is as deadly as driving drunk. One glance at the wrong second is all it takes.
+scrolling|x|driving,family|Picture it: you look down for one notification. When you look up, a kid is in the crosswalk.
+scrolling|x|kids|Picture your kid tugging your sleeve, saying "watch me, watch me," and you never looking up. Then one day they stop asking.
+scrolling|x|time|Picture yourself at 70, adding up the years you spent staring at a feed. What would you trade to get them back?
+scrolling|g|mind|One week with less social media and many people report less anxiety and better focus.
+scrolling|g|time|Cut an hour of scrolling a day and you gain 365 hours a year. That's enough to learn a language or an instrument.
+scrolling|g|sleep|Phone out of the bedroom equals faster sleep, deeper rest and better mornings. Buy a $10 alarm clock.
+scrolling|g|mind|Boredom is where creativity comes from. Let yourself be bored and see what your brain comes up with.
+scrolling|g|love|Put the phone face down at dinner. People notice when they finally have your full attention.
+scrolling|g|kids|Kids remember the parent who looked up. Be that one.
+scrolling|g|mind|Turn off non-essential notifications. Your brain stops jumping every 3 minutes and you get your focus back.
 `/*CARDS-END*/;
 const CARDS = CARD_TXT.trim().split('\n').map(l => { const [h,t,tags,...rest] = l.split('|'); return [h, t, rest.join('|'), tags ? tags.split(',') : []]; });
 let lastCard = -1;
