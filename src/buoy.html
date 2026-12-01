@@ -1448,11 +1448,18 @@ function morningAfter(){
 }
 
 /* ---------- first-launch quiz ---------- */
+// Only offer stakes that the chosen habits actually have cards about (no "I drive" for porn, for example).
+function stakesFor(habits){
+  const hs = habits || [];
+  const tags = new Set();
+  CARDS.forEach(c => { if(hs.includes(c[0]) || (c[0]==='drugs' && hs.some(h=>DRUGS.includes(h)))) c[3].forEach(t=>tags.add(t)); });
+  return Object.fromEntries(Object.entries(STAKES).filter(([k]) => tags.has(k)));
+}
 function quiz(step){
   const P = S.profile = S.profile || { stakes:[], when:[] };
   const steps = [
     { key:'habits', title:'What do you want to cut back on?', sub:'Pick as many as you like. Buoy tracks drinks, and its cards and craving timer cover all of these.', opts:HABITS, src:()=>S.settings.habits, set:v=>S.settings.habits=v, min:1 },
-    { key:'stakes', title:'What would you hate to lose?', sub:'Your cards will hit on what matters most to you.', opts:STAKES, src:()=>P.stakes, set:v=>P.stakes=v, min:0 },
+    { key:'stakes', title:'What would you hate to lose?', sub:'Your cards will hit on what matters most to you.', opts:stakesFor(S.settings.habits), src:()=>P.stakes, set:v=>P.stakes=v, min:0 },
     { key:'when', title:'When does the urge usually hit?', sub:'Buoy will time your daily reminder around it.', opts:WHEN, src:()=>P.when, set:v=>P.when=v, min:0 },
     { key:'tones', title:'How should Buoy talk to you?', sub:'Savage cards roast your choices hard (never your worth). Change this anytime in My why.', opts:Object.fromEntries(Object.entries(TONES).map(([k,v])=>[k, v + ({g:': what you get instead',f:': jokes',s:': eye-rolls',t:': straight facts',v:': no mercy',x:': scare me straight'}[k])])), src:()=>S.settings.tones, set:v=>S.settings.tones=v, min:1 }
   ];
@@ -1469,6 +1476,7 @@ function quiz(step){
     m.querySelector('#qnext').onclick = () => {
       if(sel.size < st.min){ toast('Pick at least one'); return; }
       st.set([...sel]);
+      if(st.key==='habits'){ const ok = stakesFor(S.settings.habits); P.stakes = (P.stakes||[]).filter(k => k in ok); }
       if(st.key==='when' && sel.size){ const t = sel.has('work')?'17:00':sel.has('night')?'21:00':sel.has('bar')||sel.has('weekend')?'18:00':S.settings.nudge; S.settings.nudge = t; Native.scheduleDaily(t); }
       if(step < steps.length-1) { save(); quiz(step+1); return; }
       P.done = true; save(); closeModal(); render();
