@@ -165,6 +165,7 @@ input[type=number],input[type=time]{font:inherit;color:var(--ink);background:var
 @media (prefers-reduced-motion: no-preference){.rc.flip{animation:flip .35s ease}}
 @keyframes flip{from{transform:rotateX(70deg);opacity:.2}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){.bob{animation:none}}
+.relword{display:flex;gap:6px;justify-content:center;font-size:22px;letter-spacing:.08em}.relword b{opacity:.3;transition:opacity .2s}.relword b.on{opacity:1;color:var(--accent,#2a7)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -845,8 +846,89 @@ porn|v|confidence|Ten minutes of "fun," three hours of feeling like garbage. Inc
 porn|f|confidence|You cleared your history faster than you've ever cleared anything in your life.
 porn|g|confidence,mind|No more guilt, no more hiding, no more 2 AM regret. That lightness is waiting on the other side.
 porn|g|confidence|Slipped? Guilt is useful for one second, as a signal. Then let it go and start again. Shame keeps you stuck, action sets you free.
+any|t|mind,faith|Reroute your thinking: the urge says "you deserve this." The truth is you deserve to wake up proud.
+any|g|family,love,faith|Elevate others: somebody is better off because you said no tonight. You may never hear about it, but they are.
+any|t|mind,faith|List your threats: same time, same place, same feeling, same mistake. Name the pattern and you can break it.
+any|t|faith|Accept your part: blaming the day, the boss or the ex won't pour it down the sink. Owning it will.
+any|g|faith|Turn to God: you were never meant to white-knuckle this alone. Hand it over, then take the next right step.
+any|g|love,faith|Enlist accountability: one honest text to a friend beats a hundred private promises.
+any|s|faith|"I'll just handle it myself." Bold strategy. How has that been going for the last five years?
+any|f|faith|Your accountability partner would rather get a 9 PM text than a 2 AM phone call. Be considerate.
+alcohol|v|money|Twelve-dollar cocktail, twenty-dollar Uber, forty-dollar breakfast to fix the hangover. Cheapest night out ever.
+alcohol|s|looks|Nothing makes skin glow like dehydration and four hours of bad sleep. Very spa.
+alcohol|t|health,src=CDC|Excessive drinking is linked to about 178,000 deaths a year in the US. That's a stadium of people, every year.
+alcohol|f||Fun fact: you can leave the party while you're still the fun one.
+alcohol|g|sleep|Skip the fourth and you'll sleep like you did when you were twelve.
+alcohol|g|money|Not drinking for a month can pay for a weekend trip. Pick the trip.
+alcohol|v|career|Reply-all at 1 AM with "honestly this team is family." HR will want a word with the family.
+alcohol|x|driving,legal,family|Picture the knock on a stranger's door at 3 AM because of a choice you made at 11. Ride out this urge instead.
+alcohol|t|mind,src=NIAAA|Alcohol is a depressant. The "lift" lasts an hour. The low that follows can last a day or more.
+alcohol|g|health|Your blood pressure starts dropping within weeks of cutting back. Your heart says thanks.
+weed|s|mind|Can't sleep without it, can't eat without it, can't relax without it. But sure, it's "not a problem."
+weed|t|mind,src=NIDA|About 3 in 10 people who use marijuana have some degree of cannabis use disorder.
+weed|f|money|You've spent enough at the dispensary to own a stake in it. Where are your dividends?
+weed|g|mind|Dreams come back when you quit. Vivid ones. Your brain's been waiting to tell you stories.
+weed|v|career|Forgot the meeting, forgot the deadline, forgot why you walked into the room. Peak performance.
+nicotine|v|looks|Yellow fingers, gray skin, ashtray hoodie. The full aesthetic. Very 1974.
+nicotine|t|health,src=CDC|Within a year of quitting smoking, your added risk of heart disease drops by about half.
+nicotine|s|money|A pack a day is about $3,000 a year. But sure, groceries are "so expensive."
+nicotine|g|health|Twenty minutes after your last cigarette, your heart rate starts coming down. It starts that fast.
+nicotine|f|time|Vapers spend more time hunting for their vape than most people spend on hobbies.
+porn|t|love|Real intimacy needs presence. Every hour on a screen trains you to be somewhere else.
+porn|g|confidence|Every day you skip it, eye contact gets a little easier. That's real confidence building.
+porn|s|time|Two hours gone and nothing to show for it but a cleared browser history. Productive.
+gambling|v|money|The house always wins. You know who isn't the house? You.
+gambling|t|family,money|Gambling debt hides until it explodes. Then the whole family finds out at once.
+gambling|s|money|"I'm due for a win." The slot machine has no memory. It doesn't owe you anything.
+gambling|g|money|Every bet you skip is money that's still yours tomorrow. Guaranteed return.
+scrolling|v|time|You checked your phone 140 times today and remember none of it. Top-tier life choices.
+scrolling|g|mind|One phone-free hour and your brain feels like a room after you open the windows.
+scrolling|s|mind|Scrolling to relax, then feeling worse than before you started. Very relaxing.
+food|t|health|Eating to fill a feeling never works, because the feeling isn't in your stomach.
+food|g|health|Pause for ten minutes and drink a glass of water. If you're still hungry, eat something real, slowly.
+food|s|mind|Ate the whole bag to feel better. How's that "better" going?
+energy|v|sleep|Three cans by 2 PM, then wondering why you're staring at the ceiling at 3 AM. Mystery solved.
+energy|t|health,src=FDA|The FDA puts the safe daily caffeine limit for most adults around 400 mg. Some cans hit half that alone.
+energy|g|sleep|Swap one can for water and you'll sleep deeper tonight. Your energy comes back on its own.
+adderall|t|health,legal|Taking Adderall without a prescription is a federal crime, and the pills sold on the street can be laced with fentanyl.
+adderall|s|mind|Studied for 14 hours straight and remember nothing. Great investment.
+opioids|x|health,family|Street pills are often fentanyl. One counterfeit pill can kill. Ride this urge out and call for help instead.
+opioids|g|family|Recovery is real. Millions of people have come back from opioids and gotten their families back. You can too.
+stimulants|t|mind,src=NIDA|Meth and cocaine burn through your brain's dopamine. It takes months of being clean for joy to feel normal again.
+stimulants|v|money|Turned rent money into a two-hour high and a three-day crash. Masterful accounting.
 `/*CARDS-END*/;
-const CARDS = CARD_TXT.trim().split('\n').map(l => { const [h,t,tags,...rest] = l.split('|'); return [h, t, rest.join('|'), tags ? tags.split(',') : []]; });
+/* Live card updates: the installed app pulls the latest deck from CARDS_URL (at most twice a day), keeps it on the phone,
+   and falls back to the built-in deck when offline or if the download looks wrong. New cards ship without an app update. */
+const CARDS_URL = 'https://raw.githubusercontent.com/detonscience/buoy-cards/main/cards.txt';
+const CARDS_KEY = 'buoy.cards';
+const escTxt = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseCards(txt, strict){
+  const out = [];
+  for (const raw of String(txt).split('\n')){
+    const l = raw.trim(); if(!l || l.startsWith('#')) continue;
+    const [h,t,tags,...rest] = l.split('|'); const text = rest.join('|').trim();
+    const ok = (HABITS[h] || h==='any' || h==='drugs') && TONES[t] && text && text.length <= 500;
+    if(!ok){ if(strict) continue; }
+    out.push([h, t, strict ? escTxt(text) : text, tags ? tags.split(',').map(x=>x.trim()).filter(Boolean).map(x=>strict?escTxt(x):x) : []]);
+  }
+  return out;
+}
+const BUILTIN_CARDS = parseCards(CARD_TXT, false);
+let CARDS = BUILTIN_CARDS;
+try { const c = JSON.parse(localStorage.getItem(CARDS_KEY)); if(c && c.txt){ const d = parseCards(c.txt, true); if(d.length >= 100) CARDS = d; } } catch(e){}
+async function refreshCards(force){
+  let c = null; try { c = JSON.parse(localStorage.getItem(CARDS_KEY)); } catch(e){}
+  if(!force && c && Date.now() - (c.at||0) < 12*3600e3) return false;
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(CARDS_URL + '?t=' + Math.floor(Date.now()/3600e3), { cache:'no-store', signal: ctl.signal }); clearTimeout(tm);
+    if(!r.ok) return false;
+    const txt = await r.text(); const d = parseCards(txt, true);
+    if(d.length < 100) return false;   // a broken or half-uploaded file never replaces a good deck
+    localStorage.setItem(CARDS_KEY, JSON.stringify({ txt, at: Date.now(), n: d.length }));
+    const grew = d.length !== CARDS.length; CARDS = d; return grew;
+  } catch(e){ return false; }
+}
 let lastCard = -1;
 function drawCard(habitsOverride, tonesOverride){
   const hs = habitsOverride || S.settings.habits || ['alcohol'];
@@ -866,10 +948,12 @@ const cardHTML = (c, opts={}) => `<section class="rc" data-tone="${c[1]}" aria-l
   <q>${c[2]}</q>
   ${(c[3].find(t=>t.startsWith('src='))||'') ? `<p class="small" style="opacity:.75;margin:0">Source: ${c[3].find(t=>t.startsWith('src=')).slice(4)}</p>` : ''}
   ${c[1]==='x'?`<div class="rcfoot" style="padding-top:2px"><button class="rcact" data-rcact="1">That's not me. Ride out this urge now</button></div>`:''}
+  ${c[3].includes('faith')?`<div class="rcfoot" style="padding-top:2px"><button class="rcact" data-relate="1">Walk through RELATE</button></div>`:''}
   ${opts.next===false?'':`<div class="rcfoot"><span class="small muted">Reality check</span><button class="rcnext" data-rcnext="${opts.key||''}">Next card</button></div>`}
 </section>`;
 function bindCards(root=document){
   root.querySelectorAll('[data-rcact]').forEach(b => b.onclick = () => { closeModal(); go('craving'); });
+  root.querySelectorAll('[data-relate]').forEach(b => b.onclick = () => { closeModal(); relate(0); });
   root.querySelectorAll('[data-rcnext]').forEach(b => b.onclick = () => {
     const key = b.dataset.rcnext; const hs = key ? [key] : null;
     const el = b.closest('.rc'); const c = drawCard(hs);
@@ -1210,7 +1294,56 @@ function craving(){
         <div class="alt"><b>Change the scene</b>Leave while you're ahead. Go home on a win.</div>
         <div class="alt"><b>Play it forward</b>Picture tomorrow morning with and without it.</div>
       </div>
+    </section>
+    <section class="card relate-card">
+      <p class="label">Faith-based option</p>
+      <h3>Walk through RELATE</h3>
+      <p class="small muted">Six steps, about five minutes: Reroute your thinking, Elevate others, List your threats, Accept your part, Turn to God, Enlist accountability.</p>
+      <button class="btn soft block" id="relgo">Start RELATE</button>
+      ${(S.relate||[]).length ? `<p class="small muted" style="margin:0">You've walked through it ${S.relate.length} time${S.relate.length>1?'s':''}.</p>` : ''}
     </section>`;
+}
+/* RELATE: six steps from Pastor John Eaton's book "Relate" (Relate Church), adapted here for the moment an urge hits. */
+const RELATE = [
+  { k:'r', letter:'R', title:'Reroute your thinking', ask:'What is the thought pushing you right now? ("I deserve it." "Just one." "Nobody will know.") Write it, then write what is actually true.', ph:'The lie: ... The truth: ...' },
+  { k:'e', letter:'E', title:'Elevate others', ask:'Who is affected by what you do next? Think of one person and what would honor them tonight.', ph:'For my daughter, I want to...' },
+  { k:'l', letter:'L', title:'List your threats', ask:'What set this off? Name the place, person, feeling or time, so you can see it coming next time.', ph:'Tired, alone, payday, the bar after work...', chips:true },
+  { k:'a', letter:'A', title:'Accept your part', ask:'No blame and no excuses. What part of this is yours to own, and what one thing can you do differently right now?', ph:'I kept the bottle in the house. Tonight I will...' },
+  { k:'t', letter:'T', title:'Turn to God', ask:'Turn from the habit and toward God. Take a minute to pray in your own words: be honest about the urge, hand it over, and ask for strength for the next hour.', ph:'What I want to say to God (optional)', prayer:true },
+  { k:'e2', letter:'E', title:'Enlist accountability', ask:'Tell someone you trust what is going on. Struggles shrink when they are said out loud.', ph:'What happened and what I did (optional)', buddy:true }
+];
+function relate(step, ans){
+  ans = ans || {}; const st = RELATE[step];
+  const B = S.settings.accName ? { name:S.settings.accName, phone:S.settings.accPhone||'' } : null;
+  modal(`<div class="quiz" style="display:flex;flex-direction:column;gap:14px">
+      <div class="steps">${RELATE.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>
+      <div class="relword" aria-label="RELATE">${RELATE.map((x,i)=>`<b class="${i===step?'on':''}">${x.letter}</b>`).join('')}</div>
+      <div><h2>${st.title}</h2><p class="small muted" style="margin-top:6px">${st.ask}</p></div>
+      ${st.chips ? `<div class="chips" id="relchips">${TRIGGERS.map(t=>`<button class="chip" aria-pressed="${(ans.lt||[]).includes(t)}">${t}</button>`).join('')}</div>` : ''}
+      ${st.prayer ? `<p class="small" style="margin:0;font-style:italic;opacity:.85">If you're not sure what to say: "God, I want this more than I want to admit. I'm giving it to you. Give me strength for the next hour."</p>` : ''}
+      <textarea id="reltxt" rows="3" placeholder="${st.ph.replace(/"/g,'&quot;')}" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line, #ccc);background:transparent;color:inherit">${esc(ans[st.k]||'')}</textarea>
+      ${st.buddy ? (B ? `<a class="btn block" id="reltext" style="text-decoration:none;text-align:center" href="sms:${encodeURIComponent(B.phone)}${/iPhone|iPad/.test(navigator.userAgent)?'&':'?'}body=${encodeURIComponent('Hey, I\u2019m fighting an urge right now and wanted to tell someone. Can you check on me?')}">Text ${esc(B.name)}</a>
+          <button class="btn ghost small" id="relchg">Change accountability partner</button>`
+        : `<div class="row" style="gap:8px;flex-wrap:wrap"><input id="accname" placeholder="Partner's name" style="flex:1;min-width:120px;padding:10px;border-radius:12px;border:1px solid var(--line,#ccc);background:transparent;color:inherit"><input id="accphone" type="tel" placeholder="Phone (optional)" style="flex:1;min-width:120px;padding:10px;border-radius:12px;border:1px solid var(--line,#ccc);background:transparent;color:inherit"></div>
+           <p class="small muted" style="margin:0">Saved only on this phone.</p>`) : ''}
+      <div class="row">${step?'<button class="btn ghost" id="relback">Back</button>':'<button class="btn ghost" id="relx">Not now</button>'}<button class="btn" id="relnext" style="flex:1">${step===RELATE.length-1?'Finish':'Next'}</button></div>
+      <p class="small muted" style="margin:0;text-align:center">RELATE is from <i>Relate</i> by Pastor John Eaton, Relate Church.</p>
+    </div>`, m => {
+    const keep = () => { ans[st.k] = m.querySelector('#reltxt').value.trim(); if(st.chips) ans.lt = [...m.querySelectorAll('#relchips .chip[aria-pressed=true]')].map(b=>b.textContent); };
+    m.querySelectorAll('#relchips .chip').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true'));
+    const x = m.querySelector('#relx'); if(x) x.onclick = closeModal;
+    const bk = m.querySelector('#relback'); if(bk) bk.onclick = () => { keep(); relate(step-1, ans); };
+    const chg = m.querySelector('#relchg'); if(chg) chg.onclick = () => { keep(); S.settings.accName=''; S.settings.accPhone=''; save(); relate(step, ans); };
+    const tx = m.querySelector('#reltext'); if(tx) tx.addEventListener('click', () => { ans.texted = true; });
+    m.querySelector('#relnext').onclick = () => {
+      keep();
+      const an = m.querySelector('#accname'); if(an && an.value.trim()){ S.settings.accName = an.value.trim(); S.settings.accPhone = m.querySelector('#accphone').value.trim(); save(); relate(step, ans); return; }
+      if(step < RELATE.length-1){ relate(step+1, ans); return; }
+      S.relate = S.relate || []; S.relate.push({ t:Date.now(), a:ans }); save(); closeModal(); render();
+      modal(`${buddy(`<p><b>That took courage.</b> You stopped, thought it through, and reached for help instead of the habit. That's how relationships, and people, get rebuilt.</p>`,'proud')}<button class="btn block" id="relok">Amen. Back to it</button>`, m2 => { m2.querySelector('#relok').onclick = closeModal; });
+    };
+  });
+  modalRoot.firstElementChild.onclick = null;
 }
 function startUrge(min, fromDelay){
   U = { start:Date.now(), dur:min*60e3, before: U && U.pendingBefore != null ? U.pendingBefore : null, triggers: U && U.pendingTrig || [], habit: U && U.pendingHabit || 'alcohol', done:false, delay:!!fromDelay };
@@ -1218,6 +1351,7 @@ function startUrge(min, fromDelay){
 }
 let urgeTimer, raf;
 function bindCraving(){
+  const rg = document.getElementById('relgo'); if(rg) rg.onclick = () => relate(0);
   if(U && !U.done){
     try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(()=>{}); } catch(e){}
     const cv = document.getElementById('wavecv'), ctx = cv.getContext('2d');
@@ -1528,6 +1662,7 @@ function render(){
 function go(t){ if(t!=='craving'){ clearInterval(urgeTimer); cancelAnimationFrame(raf); } tab=t; render(); scrollTo(0,0); }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
 render();
+refreshCards();
 Native.scheduleDaily(S.settings.nudge);
 if(!(S.profile && S.profile.done)) quiz(0);
 else morningAfter();

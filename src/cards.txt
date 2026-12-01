@@ -591,3 +591,53 @@ porn|v|confidence|Ten minutes of "fun," three hours of feeling like garbage. Inc
 porn|f|confidence|You cleared your history faster than you've ever cleared anything in your life.
 porn|g|confidence,mind|No more guilt, no more hiding, no more 2 AM regret. That lightness is waiting on the other side.
 porn|g|confidence|Slipped? Guilt is useful for one second, as a signal. Then let it go and start again. Shame keeps you stuck, action sets you free.
+any|t|mind,faith|Reroute your thinking: the urge says "you deserve this." The truth is you deserve to wake up proud.
+any|g|family,love,faith|Elevate others: somebody is better off because you said no tonight. You may never hear about it, but they are.
+any|t|mind,faith|List your threats: same time, same place, same feeling, same mistake. Name the pattern and you can break it.
+any|t|faith|Accept your part: blaming the day, the boss or the ex won't pour it down the sink. Owning it will.
+any|g|faith|Turn to God: you were never meant to white-knuckle this alone. Hand it over, then take the next right step.
+any|g|love,faith|Enlist accountability: one honest text to a friend beats a hundred private promises.
+any|s|faith|"I'll just handle it myself." Bold strategy. How has that been going for the last five years?
+any|f|faith|Your accountability partner would rather get a 9 PM text than a 2 AM phone call. Be considerate.
+alcohol|v|money|Twelve-dollar cocktail, twenty-dollar Uber, forty-dollar breakfast to fix the hangover. Cheapest night out ever.
+alcohol|s|looks|Nothing makes skin glow like dehydration and four hours of bad sleep. Very spa.
+alcohol|t|health,src=CDC|Excessive drinking is linked to about 178,000 deaths a year in the US. That's a stadium of people, every year.
+alcohol|f||Fun fact: you can leave the party while you're still the fun one.
+alcohol|g|sleep|Skip the fourth and you'll sleep like you did when you were twelve.
+alcohol|g|money|Not drinking for a month can pay for a weekend trip. Pick the trip.
+alcohol|v|career|Reply-all at 1 AM with "honestly this team is family." HR will want a word with the family.
+alcohol|x|driving,legal,family|Picture the knock on a stranger's door at 3 AM because of a choice you made at 11. Ride out this urge instead.
+alcohol|t|mind,src=NIAAA|Alcohol is a depressant. The "lift" lasts an hour. The low that follows can last a day or more.
+alcohol|g|health|Your blood pressure starts dropping within weeks of cutting back. Your heart says thanks.
+weed|s|mind|Can't sleep without it, can't eat without it, can't relax without it. But sure, it's "not a problem."
+weed|t|mind,src=NIDA|About 3 in 10 people who use marijuana have some degree of cannabis use disorder.
+weed|f|money|You've spent enough at the dispensary to own a stake in it. Where are your dividends?
+weed|g|mind|Dreams come back when you quit. Vivid ones. Your brain's been waiting to tell you stories.
+weed|v|career|Forgot the meeting, forgot the deadline, forgot why you walked into the room. Peak performance.
+nicotine|v|looks|Yellow fingers, gray skin, ashtray hoodie. The full aesthetic. Very 1974.
+nicotine|t|health,src=CDC|Within a year of quitting smoking, your added risk of heart disease drops by about half.
+nicotine|s|money|A pack a day is about $3,000 a year. But sure, groceries are "so expensive."
+nicotine|g|health|Twenty minutes after your last cigarette, your heart rate starts coming down. It starts that fast.
+nicotine|f|time|Vapers spend more time hunting for their vape than most people spend on hobbies.
+porn|t|love|Real intimacy needs presence. Every hour on a screen trains you to be somewhere else.
+porn|g|confidence|Every day you skip it, eye contact gets a little easier. That's real confidence building.
+porn|s|time|Two hours gone and nothing to show for it but a cleared browser history. Productive.
+gambling|v|money|The house always wins. You know who isn't the house? You.
+gambling|t|family,money|Gambling debt hides until it explodes. Then the whole family finds out at once.
+gambling|s|money|"I'm due for a win." The slot machine has no memory. It doesn't owe you anything.
+gambling|g|money|Every bet you skip is money that's still yours tomorrow. Guaranteed return.
+scrolling|v|time|You checked your phone 140 times today and remember none of it. Top-tier life choices.
+scrolling|g|mind|One phone-free hour and your brain feels like a room after you open the windows.
+scrolling|s|mind|Scrolling to relax, then feeling worse than before you started. Very relaxing.
+food|t|health|Eating to fill a feeling never works, because the feeling isn't in your stomach.
+food|g|health|Pause for ten minutes and drink a glass of water. If you're still hungry, eat something real, slowly.
+food|s|mind|Ate the whole bag to feel better. How's that "better" going?
+energy|v|sleep|Three cans by 2 PM, then wondering why you're staring at the ceiling at 3 AM. Mystery solved.
+energy|t|health,src=FDA|The FDA puts the safe daily caffeine limit for most adults around 400 mg. Some cans hit half that alone.
+energy|g|sleep|Swap one can for water and you'll sleep deeper tonight. Your energy comes back on its own.
+adderall|t|health,legal|Taking Adderall without a prescription is a federal crime, and the pills sold on the street can be laced with fentanyl.
+adderall|s|mind|Studied for 14 hours straight and remember nothing. Great investment.
+opioids|x|health,family|Street pills are often fentanyl. One counterfeit pill can kill. Ride this urge out and call for help instead.
+opioids|g|family|Recovery is real. Millions of people have come back from opioids and gotten their families back. You can too.
+stimulants|t|mind,src=NIDA|Meth and cocaine burn through your brain's dopamine. It takes months of being clean for joy to feel normal again.
+stimulants|v|money|Turned rent money into a two-hour high and a three-day crash. Masterful accounting.

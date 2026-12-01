@@ -14,7 +14,7 @@ A free, private companion for drinking less. Set your number before the first dr
 | `www/` | Installable web app (PWA): manifest, offline service worker, icons. |
 | `capacitor.config.json` | Native shell for Android and iOS. Adds real local notifications (night check-ins and a daily "set your number" reminder) through `@capacitor/local-notifications`. No server needed. |
 | `.github/workflows/android.yml` | Builds a debug Android APK on every push to `main`. Download it from the run's Artifacts. |
-| `.github/workflows/ios.yml` | Builds the iPhone app on a cloud Mac and uploads it to TestFlight. One-time Apple setup: [docs/IPHONE.md](docs/IPHONE.md). |
+| `.github/workflows/ios.yml` | Builds the iPhone app on a cloud Mac and uploads it to TestFlight. One-time Apple setup: [docs/IPHONE.md, live card updates: docs/CARDS.md](docs/IPHONE.md). |
 | `assets/` | App icon and splash screen; `npm run icons` makes every size. |
 
 ## Run it
