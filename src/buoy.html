@@ -253,7 +253,7 @@ const TIPS = [
 const HABITS = { alcohol:'Drinking', weed:'Weed', nicotine:'Cigarettes & vaping', adderall:'Adderall misuse', energy:'Energy drinks', opioids:'Pills & opioids', stimulants:'Coke & meth', porn:'Porn', gambling:'Gambling', scrolling:'Doom scrolling & social media', food:'Binge eating' };
 const DRUGS = ['weed','opioids','stimulants','adderall'];
 const TONES = { g:'The upside', f:'Funny', s:'Sarcastic', t:'Tough love', v:'Savage', x:'Wake-up call' };
-const STAKES = { kids:'My kids', family:'My family', love:'My partner', career:'My job', money:'My money', health:'My health', driving:'I drive', legal:'Staying out of trouble', looks:'How I look', sleep:'My sleep', mind:'My mental health', time:'My time' };
+const STAKES = { kids:'My kids', family:'My family', love:'My partner', career:'My job', money:'My money', health:'My health', driving:'I drive', legal:'Staying out of trouble', looks:'How I look', sleep:'My sleep', mind:'My mental health', confidence:'My confidence', time:'My time' };
 const WHEN = { bar:'At bars and parties', home:'Home alone', work:'After work', night:'Late at night', weekend:'Weekends', stress:'When stressed', bored:'When bored', social:'Around certain people' };
 const CARD_TXT = /*CARDS-START*/`
 alcohol|v|driving,legal|YEAH, SOUNDS LIKE A DUI MIGHT BE SOMETHING BENEFICIAL. RIGHT, DUMMY?
@@ -378,7 +378,7 @@ porn|f||The internet will still be there in 20 minutes. Go for a walk first.
 porn|f|time|Incognito mode hides it from your browser, not from your conscience.
 porn|f|sleep|It's 2 AM. Your phone brightness is at 100% and so is your regret.
 porn|s||Seven tabs open and somehow still not satisfied. Classic.
-porn|s|love|Nothing builds confidence like hiding your screen from everyone you love.
+porn|s|love,confidence|Nothing builds confidence like hiding your screen from everyone you love.
 porn|s|time|Great use of an hour. You'll definitely feel amazing afterwards.
 porn|s|love|Your real partner can't compete with an edited fantasy. Weird how comparing ruins things.
 porn|v|time|Spent an hour "searching" like it's a research project. Still no PhD, genius.
@@ -390,7 +390,7 @@ porn|t|love|Real connection is harder. That's why it's worth more.
 porn|t|mind|Bored, lonely, stressed or tired? Fix that instead. This won't.
 porn|t|love|Secrets in a relationship grow. Porn habits are one of the most common ones partners find.
 porn|t|career|People have lost jobs over what was on their work laptop. Don't be a story.
-porn|t|mind|The shame loop is real: feel bad, watch to escape, feel worse. Break it here.
+porn|t|mind,confidence|The shame loop is real: feel bad, watch to escape, feel worse. Break it here.
 porn|t|kids|Kids find phones. Kids find history. Protect them and yourself.
 porn|t|time|Track the hours. Most people are shocked by the total.
 gambling|f|money|Want a guaranteed return? Put the bet in a jar. You win every time.
@@ -572,7 +572,7 @@ energy|g|money|Skip two cans a day and that's about $3,000 a year. Plus your tee
 energy|g|health|Swap one energy drink for water and a 10-minute walk. Same lift, no crash, no racing heart.
 porn|g|love|Real connection with a real person beats any screen. It's also way more fun.
 porn|g|time|Take back an hour a day and that's 365 hours a year. Learn guitar, get fit, build something.
-porn|g|mind|People who quit often report more confidence, more energy and less shame. Worth trying for 30 days.
+porn|g|mind,confidence|People who quit often report more confidence, more energy and less shame. Worth trying for 30 days.
 gambling|g|money|Put every bet you skip into a savings account. Watch a number that only goes up for once.
 gambling|g|family|Paying rent on time and never having to explain where the money went. That's real peace of mind.
 drugs|g|mind|Waking up clear, remembering your weekend, and feeling like yourself again. That's the prize.
@@ -814,6 +814,28 @@ scrolling|g|mind|Boredom is where creativity comes from. Let yourself be bored a
 scrolling|g|love|Put the phone face down at dinner. People notice when they finally have your full attention.
 scrolling|g|kids|Kids remember the parent who looked up. Be that one.
 scrolling|g|mind|Turn off non-essential notifications. Your brain stops jumping every 3 minutes and you get your focus back.
+porn|t|confidence|Every secret session chips away at how you see yourself. Confidence is built on keeping promises to yourself.
+porn|t|confidence,love|Comparing yourself and real partners to edited, staged bodies is a fast way to feel like nothing measures up.
+porn|t|confidence|The shame afterwards is real, and it follows you into work, dates and the mirror.
+porn|t|confidence,love|Many guys who quit say the biggest change was being able to look people in the eye again.
+porn|s|confidence|Nothing says "alpha" like hiding in the bathroom with your phone at 1 AM.
+porn|v|confidence|You'll talk to 400 strangers on a screen but not the one real person at the coffee shop. Bold strategy, champ.
+porn|f|confidence|Confidence tip: real people find you way more attractive when you're not rushing off to clear your browser history.
+porn|g|confidence|Thirty days off and many people report feeling more confident, more social and more motivated.
+porn|g|confidence,love|Real-life connection builds real confidence. Every conversation you start makes the next one easier.
+porn|g|confidence|Keep one promise to yourself today. That's how self-respect is built, one day at a time.
+porn|t|mind|Compulsive porn use hits the same reward system as other addictions. Over time, normal pleasures can feel flat.
+porn|t|mind|In one study, viewing porn while doing a memory task made people's working memory worse. Your focus pays the price.
+porn|t|mind,career|Constant novelty-chasing trains your brain to get bored fast. Work, books and conversations start feeling slow.
+porn|t|mind|Using porn to escape stress or sadness teaches your brain to run from feelings instead of dealing with them.
+porn|t|sleep|Late-night sessions push bedtime later and wreck sleep, and poor sleep hurts memory and mood the next day.
+porn|t|love,confidence|Some men report needing more extreme content over time, or struggling with real partners. Many say it improves after a break.
+porn|t|mind|Heavy use is linked to more anxiety, depression and loneliness. It promises relief and leaves you emptier.
+porn|t|time,career|Hours lost to porn are hours not spent on goals, friends, sleep or the gym. The opportunity cost adds up fast.
+porn|f|mind|Your brain on porn: 47 tabs open, zero thoughts finished.
+porn|v|mind|Can't remember where you put your keys but you remember every bookmark. Priorities, genius.
+porn|g|mind|After a few weeks off, many people say their focus, energy and motivation come back.
+porn|g|mind|Give your reward system a break and everyday things start feeling good again: music, food, a real conversation.
 `/*CARDS-END*/;
 const CARDS = CARD_TXT.trim().split('\n').map(l => { const [h,t,tags,...rest] = l.split('|'); return [h, t, rest.join('|'), tags ? tags.split(',') : []]; });
 let lastCard = -1;
