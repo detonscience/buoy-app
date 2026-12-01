@@ -331,3 +331,97 @@ any|g|money|Add up what your habit costs in a year. Now picture spending it on s
 any|g|mind|One year from now, you could be the person who used to struggle with this. Start that story today.
 any|g|family|The people who love you get the real you back. That's the best gift you can give them.
 any|g|health|Your body heals faster than you think. Give it a few weeks and it starts paying you back.
+alcohol|t|driving,legal|Kill someone while driving drunk and it's vehicular homicide. People go to prison for years, sometimes decades.
+alcohol|t|driving,family|Drunk driving kills over 12,000 people a year in the US alone. Every one of them had somewhere to be.
+alcohol|t|driving,legal|One drunk drive can end with you in handcuffs, in a cell overnight, wearing the same clothes you partied in.
+alcohol|t|driving,kids|Imagine your kids visiting you in prison because of one ride home. That's a real visiting room somewhere tonight.
+alcohol|t|driving|A car is two tons of metal. Drunk, you're steering it with the reflexes of someone half asleep.
+alcohol|t|driving,legal|Hit a pedestrian drunk and you don't just lose your license. You live with their face forever.
+alcohol|t|health|Alcohol kills around 2.6 million people a year worldwide. It doesn't feel dangerous until it is.
+alcohol|t|health|Alcohol poisoning can stop your breathing. Binge drinking games have killed people at their first party.
+alcohol|t|health|Never mix alcohol with sleeping pills, anxiety meds or opioids. Together they can stop your breathing in your sleep.
+alcohol|t|health|Cirrhosis scars your liver for good. Many people with it never had a single symptom until it was advanced.
+alcohol|t|health|Long-term heavy drinking shrinks the brain and raises dementia risk. Memory isn't a renewable resource.
+alcohol|t|health|Heavy drinking can cause pancreatitis: pain so bad people describe it as being stabbed from the inside.
+alcohol|t|health|Alcohol is a leading cause of throat, mouth, liver, colon and breast cancer. The "just social drinking" kind adds up.
+alcohol|t|health|Heavy drinkers have a much higher risk of irregular heartbeat and stroke. Your heart keeps count.
+alcohol|t|family,legal|A huge share of domestic violence calls involve alcohol. Nobody plans to become that person. It happens a few drinks at a time.
+alcohol|t|family|Divorce papers often list "drinking" somewhere. Kids end up splitting holidays because of a bottle.
+alcohol|t|kids|Children of heavy drinkers carry it for life: anxiety, trust issues, and a higher chance of drinking problems themselves.
+alcohol|t|kids,legal|Child protective services can step in when drinking puts kids at risk. That's a knock on the door nobody recovers from easily.
+alcohol|t|career|Showing up drunk, or not showing up, is one of the most common reasons people get fired.
+alcohol|t|career,legal|A DUI can cost you a job that requires driving, a security clearance, or a professional license.
+alcohol|t|money|People have lost houses, savings and retirement to drinking. It rarely happens all at once. It happens one bad year at a time.
+alcohol|t|legal|Most violent crimes involve someone who was drinking. Don't let one night turn you into a defendant.
+alcohol|t|mind|Alcohol is involved in a large share of suicides. If drinking makes the dark thoughts louder, call a crisis line tonight.
+alcohol|t|family|Funerals for people who drank themselves to death are some of the quietest rooms on earth.
+alcohol|t|love|Partners leave not because of one bad night, but because of the hundredth "I'm sorry, it won't happen again."
+alcohol|t|health|Falls, burns, drownings, fights. Alcohol is behind a huge share of injuries that land people in the ER.
+alcohol|t|kids|Your kids learn what's normal from watching you. Drinking every night teaches them it's normal.
+alcohol|t|health|Stopping suddenly after heavy daily drinking can cause seizures. If that's you, see a doctor before you quit, not after.
+alcohol|v|legal|Orange jumpsuits don't come in your size, champ. Call a ride.
+alcohol|v|driving,legal|"I've driven home like this a hundred times." Cool, the 101st only needs to go wrong once, genius.
+alcohol|v|family|Lost the house, the dog and the weekend visits. But hey, the bar still knows your name.
+alcohol|v|career|Fired, broke and hungover. Incredible three-for-one deal, dummy.
+alcohol|s|legal|Nothing says "great night" like waking up in a holding cell with a bracelet you didn't buy.
+alcohol|s|health|Love how the doctor looked at your liver numbers and went quiet. Super reassuring.
+alcohol|s|family|Your family is thrilled to keep covering for you. Truly, they live for it.
+alcohol|f|legal|Jail food is famously bad. So is jail. Just call a cab.
+alcohol|g|health|Within weeks of cutting back, many people report better sleep, more energy and steadier moods.
+alcohol|g|money|Moderate drinkers spend way less. Two drinks instead of six, twice a week, saves over $2,000 a year.
+alcohol|g|looks|Less alcohol means fewer empty calories. Many people drop weight without changing anything else.
+alcohol|g|health|Your liver can repair a lot of damage if you stop early enough. It's one of the most forgiving organs you have.
+alcohol|g|mind|Less drinking usually means less anxiety. The "hangxiety" disappears and so does a lot of background dread.
+alcohol|g|family|Being the parent who drives the kids home from the party, every time. That's trust they'll never forget.
+alcohol|g|love|Better sex, more connection, fewer fights. Couples who drink less often say it's the biggest change.
+alcohol|g|career|Sharp mornings add up: better work, better reviews, better opportunities.
+alcohol|g|sleep|Sober sleep is real sleep. You wake up actually rested for the first time in years.
+alcohol|g|time|Mornings become yours again. Gym, coffee, a walk, a book. A whole new part of the day appears.
+alcohol|g|health|Drinking less lowers blood pressure and your risk of several cancers. Every drink you skip counts.
+alcohol|g|looks|Clearer skin, brighter eyes, less puffiness. People start asking what you changed.
+alcohol|g|mind|You stop needing a drink to relax, socialize or celebrate. That freedom feels amazing.
+alcohol|g|money|Put the bar money in a jar for 90 days. Then buy yourself something that reminds you that you did it.
+alcohol|g|driving|Never needing to ask "am I okay to drive?" again. Ever.
+alcohol|g|love|You'll remember every conversation, every laugh, every "I love you." That's worth more than a buzz.
+alcohol|g|kids|Kids notice when you're really present. Board games, homework help, bedtime stories. They'll remember this version of you.
+alcohol|g|health|Two drinks instead of five means a fraction of the hangover, or none at all.
+alcohol|g|mind|Keeping promises to yourself builds real confidence. Sticking to your number counts.
+drugs|t|health|Tens of thousands of people die from overdoses every year in the US. Most never thought it would be them.
+drugs|t|legal|Drug charges can mean prison, a record and losing the right to vote, own a gun or travel to some countries.
+drugs|t|family|Parents bury kids every day because of one pill that wasn't what the label said.
+drugs|t|kids|Losing custody over drugs is common. Getting it back takes years of proving yourself.
+drugs|t|career|A drug arrest can end careers in teaching, nursing, the military, law enforcement and more.
+drugs|t|health|Never use alone. If something goes wrong, nobody's there to call for help or give naloxone.
+drugs|t|money|Addiction drains savings, then credit, then everything you own. Then it asks for more.
+drugs|v|legal|Prison commissary ramen isn't a lifestyle upgrade, genius.
+drugs|g|mind|Clean time brings back things you forgot you loved: hobbies, music, laughing for real.
+drugs|g|money|No more dealer means more money every single week. Watch your bank account grow.
+drugs|g|family|Your family gets to stop worrying every time the phone rings late at night.
+weed|t|legal|Weed is still illegal in many places. A possession charge abroad or across a state line can mean jail.
+weed|g|mind|Most people feel sharper, more motivated and less anxious within a month of stopping.
+nicotine|t|health|Lung cancer kills more people than any other cancer, and smoking causes most of it.
+nicotine|t|health|Smokers are far more likely to have a heart attack or stroke, even in their 30s and 40s.
+nicotine|t|family|People dying of COPD often say the same thing: "I wish I'd quit when I was younger."
+nicotine|t|health|Some smokers end up on oxygen tanks, carrying their next breath around on wheels.
+nicotine|g|health|Ten years after quitting, your risk of dying from lung cancer is about half that of a smoker.
+nicotine|g|health|Your sense of taste and smell come back. Food becomes a whole new experience.
+gambling|t|legal|People steal from employers, family and friends to cover gambling debts. Many end up in prison.
+gambling|t|family|Gambling debt destroys families quietly, then all at once.
+gambling|t|money|Some people bet the house, literally, and lose it. Don't be next.
+gambling|g|money|No bets means every paycheck stays yours. Watch your savings actually grow.
+adderall|t|health|Misusing stimulants has caused heart attacks and strokes in young, healthy people.
+adderall|g|mind|Learning to focus without a pill builds skills that last a lifetime.
+energy|t|health|People have died from caffeine overdoses, usually from piling up energy drinks, pills and powders.
+energy|g|health|Lower caffeine means less anxiety, steadier energy and no 3 PM crash.
+porn|t|love|Many relationships end when a partner finds out about a hidden porn habit. Trust is hard to rebuild.
+porn|g|love|Being fully present with a real partner makes intimacy better. Many people say it changed everything.
+any|t|family|Addiction doesn't just take from you. It takes from everyone who loves you.
+any|t|health|Every addiction is a slow trade: a little pleasure now for a lot of pain later.
+any|t|mind|If you feel like you can't stop, you're not alone, and help works. Call a helpline. It's free.
+any|g|mind|Breaking a habit is one of the hardest things a person can do. Every day you try, you're doing it.
+any|g||Picture yourself one year free of this. Healthier, richer, calmer. That person is waiting for you.
+any|g|family|Your recovery gives your family hope. It shows them people can change.
+any|g|money|Freedom from addiction is the best return on investment you'll ever make.
+any|v||You're too smart to let a habit run your life. Prove it, champ.
+any|s||Ah yes, trading your whole future for 20 minutes of feeling okay. Great deal.
+any|f||Plot twist: your best life is on the other side of this craving.
