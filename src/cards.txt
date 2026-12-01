@@ -1,6 +1,6 @@
 # Buoy reality-check cards. One per line: habit|tone|tags|text
 # habit: alcohol weed opioids stimulants adderall energy drugs(any drug) porn gambling nicotine scrolling food any
-# tone: f funny, s sarcastic, t tough love, v savage (playful roast of the choice, never of the person's worth), g the upside (what you get instead)
+# tone: f funny, s sarcastic, t tough love, v savage (playful roast of the choice, never of the person's worth), g the upside (what you get instead), x wake-up call (vivid worst case; always paired with an action)
 # tags (what's at stake, used to tailor): kids family love career money health driving legal looks time sleep mind. "hangover" marks morning-after cards.
 alcohol|v|driving,legal|YEAH, SOUNDS LIKE A DUI MIGHT BE SOMETHING BENEFICIAL. RIGHT, DUMMY?
 alcohol|v|driving,money,legal|A DUI can run $10,000 or more in fines, lawyers and insurance. For a drink you won't remember. Genius move.
@@ -468,3 +468,31 @@ drugs|g|mind|Most people notice clearer thinking, better sleep and steadier mood
 drugs|g|money|Quit and your money stays yours: no dealers, no lawyers, no fines. Just savings.
 drugs|g|legal|No more looking over your shoulder. No more worrying about the knock on the door.
 drugs|g||Not buying means not funding cartels, traffickers or the people who profit from overdoses.
+alcohol|x|driving,legal|Picture it: blue lights in your mirror, the cuffs clicking shut, your mugshot online by morning. All for one more round.
+alcohol|x|driving,family|Picture a stranger's mom getting the call at 3 AM because you thought you were fine to drive.
+alcohol|x|driving,legal|Picture a courtroom. The victim's family is staring at you. The judge reads the sentence. You don't even remember the crash.
+alcohol|x|health|Picture a hospital bed, a yellow tint to your skin, a doctor saying "liver transplant list." It starts with nights like this.
+alcohol|x|kids|Picture your kid at your funeral, too young to understand why. Alcohol takes parents every single day.
+alcohol|x|family|Picture coming home to an empty house: no partner, no kids, just a note. That's how it ends for a lot of people. Quietly.
+alcohol|x|career|Picture boxing up your desk while coworkers look away. "We had to let you go." It happens to people who thought they had it under control.
+alcohol|x|health|Picture waking up in the ER with no memory, a tube in your arm and a nurse asking who to call.
+alcohol|x|mind|Picture the morning you realize you can't stop, even when you want to. Don't wait for that morning.
+drugs|x|health|Picture your friends finding you on the bathroom floor, blue lips, not breathing. One pill. That's all it takes.
+drugs|x|family|Picture your mom identifying your body. That's what an overdose leaves behind.
+drugs|x|legal|Picture a cell door locking behind you. Years of your life, gone, counted in visiting hours.
+drugs|x||Picture the person in the cartel video. Kidnapped, terrified, killed. The money that paid for it came from someone just like you.
+drugs|x|mind|Picture hearing voices that won't stop, sure that everyone is out to get you. Drug-induced psychosis can do that.
+drugs|x|kids|Picture a social worker walking your kids to a car that isn't yours.
+drugs|x|money|Picture selling your car, then your phone, then your mom's jewelry. Addiction always asks for more.
+stimulants|x|health|Picture your heart racing, chest crushing, and you're 28 in an ambulance. Cocaine heart attacks happen to young people.
+opioids|x|health|Picture falling asleep and never waking up. That's how most opioid overdoses happen. Silently.
+nicotine|x|health|Picture a hole in your throat to breathe through. Smoking-related throat cancer can end with exactly that.
+nicotine|x|health|Picture carrying an oxygen tank to your kid's wedding. COPD makes every breath a fight.
+gambling|x|family|Picture telling your family the house is gone. The savings, the college fund, everything. On bets.
+gambling|x|legal|Picture being arrested at work for stealing to cover gambling debts. It happens more than you think.
+weed|x|mind|Picture the paranoia not going away when the high does. For some people, it doesn't.
+adderall|x|health|Picture collapsing in the library, heart out of rhythm, because a pill felt like a shortcut.
+energy|x|health|Picture chest pains and a racing heart in the ER at 19, from energy drinks and no sleep. It happens.
+porn|x|love|Picture your partner finding your history and the look on their face. Trust breaks in a second and takes years to fix.
+any|x|family|Picture your loved ones a year from now. Are they proud and relieved, or terrified and exhausted? You decide tonight.
+any|x|mind|Picture yourself five years from now, still stuck in this. Scared? Good. Use that. Start changing it today.

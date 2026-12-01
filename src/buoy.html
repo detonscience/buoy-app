@@ -148,6 +148,9 @@ input[type=number],input[type=time]{font:inherit;color:var(--ink);background:var
 .rc[data-tone=s]{--rc-bg:color-mix(in srgb,var(--within) 30%,var(--surface))}
 .rc[data-tone=t]{--rc-bg:color-mix(in srgb,var(--over) 24%,var(--surface))}
 .rc[data-tone=v]{--rc-bg:var(--ink);color:var(--bg)}
+.rc[data-tone=x]{--rc-bg:color-mix(in srgb,var(--over) 85%,#000);color:#fff}
+.rc[data-tone=x] .tone{background:#000;color:#fff}.rc[data-tone=x] .hab,.rc[data-tone=x] .muted{color:rgba(255,255,255,.75)}.rc[data-tone=x] .rcnext{background:#fff;color:#000}
+.rc .rcact{background:none;border:0;padding:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
 .rc[data-tone=g]{--rc-bg:color-mix(in srgb,var(--dry) 22%,var(--surface));box-shadow:inset 0 0 0 2px var(--dry)}
 .rc[data-tone=v] .tone,.rc[data-tone=v] .rcnext{background:var(--over);color:var(--sos-ink)}
 .rc[data-tone=v] .hab,.rc[data-tone=v] .muted{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
@@ -249,7 +252,7 @@ const TIPS = [
 /* ---------- reality-check cards: roast the urge, never the person ---------- */
 const HABITS = { alcohol:'Drinking', weed:'Weed', nicotine:'Cigarettes & vaping', adderall:'Adderall misuse', energy:'Energy drinks', opioids:'Pills & opioids', stimulants:'Coke & meth', porn:'Porn', gambling:'Gambling', scrolling:'Scrolling', food:'Binge eating' };
 const DRUGS = ['weed','opioids','stimulants','adderall'];
-const TONES = { g:'The upside', f:'Funny', s:'Sarcastic', t:'Tough love', v:'Savage' };
+const TONES = { g:'The upside', f:'Funny', s:'Sarcastic', t:'Tough love', v:'Savage', x:'Wake-up call' };
 const STAKES = { kids:'My kids', family:'My family', love:'My partner', career:'My job', money:'My money', health:'My health', driving:'I drive', legal:'Staying out of trouble', looks:'How I look', sleep:'My sleep', mind:'My mental health', time:'My time' };
 const WHEN = { bar:'At bars and parties', home:'Home alone', work:'After work', night:'Late at night', weekend:'Weekends', stress:'When stressed', bored:'When bored', social:'Around certain people' };
 const CARD_TXT = /*CARDS-START*/`
@@ -719,6 +722,34 @@ drugs|g|mind|Most people notice clearer thinking, better sleep and steadier mood
 drugs|g|money|Quit and your money stays yours: no dealers, no lawyers, no fines. Just savings.
 drugs|g|legal|No more looking over your shoulder. No more worrying about the knock on the door.
 drugs|g||Not buying means not funding cartels, traffickers or the people who profit from overdoses.
+alcohol|x|driving,legal|Picture it: blue lights in your mirror, the cuffs clicking shut, your mugshot online by morning. All for one more round.
+alcohol|x|driving,family|Picture a stranger's mom getting the call at 3 AM because you thought you were fine to drive.
+alcohol|x|driving,legal|Picture a courtroom. The victim's family is staring at you. The judge reads the sentence. You don't even remember the crash.
+alcohol|x|health|Picture a hospital bed, a yellow tint to your skin, a doctor saying "liver transplant list." It starts with nights like this.
+alcohol|x|kids|Picture your kid at your funeral, too young to understand why. Alcohol takes parents every single day.
+alcohol|x|family|Picture coming home to an empty house: no partner, no kids, just a note. That's how it ends for a lot of people. Quietly.
+alcohol|x|career|Picture boxing up your desk while coworkers look away. "We had to let you go." It happens to people who thought they had it under control.
+alcohol|x|health|Picture waking up in the ER with no memory, a tube in your arm and a nurse asking who to call.
+alcohol|x|mind|Picture the morning you realize you can't stop, even when you want to. Don't wait for that morning.
+drugs|x|health|Picture your friends finding you on the bathroom floor, blue lips, not breathing. One pill. That's all it takes.
+drugs|x|family|Picture your mom identifying your body. That's what an overdose leaves behind.
+drugs|x|legal|Picture a cell door locking behind you. Years of your life, gone, counted in visiting hours.
+drugs|x||Picture the person in the cartel video. Kidnapped, terrified, killed. The money that paid for it came from someone just like you.
+drugs|x|mind|Picture hearing voices that won't stop, sure that everyone is out to get you. Drug-induced psychosis can do that.
+drugs|x|kids|Picture a social worker walking your kids to a car that isn't yours.
+drugs|x|money|Picture selling your car, then your phone, then your mom's jewelry. Addiction always asks for more.
+stimulants|x|health|Picture your heart racing, chest crushing, and you're 28 in an ambulance. Cocaine heart attacks happen to young people.
+opioids|x|health|Picture falling asleep and never waking up. That's how most opioid overdoses happen. Silently.
+nicotine|x|health|Picture a hole in your throat to breathe through. Smoking-related throat cancer can end with exactly that.
+nicotine|x|health|Picture carrying an oxygen tank to your kid's wedding. COPD makes every breath a fight.
+gambling|x|family|Picture telling your family the house is gone. The savings, the college fund, everything. On bets.
+gambling|x|legal|Picture being arrested at work for stealing to cover gambling debts. It happens more than you think.
+weed|x|mind|Picture the paranoia not going away when the high does. For some people, it doesn't.
+adderall|x|health|Picture collapsing in the library, heart out of rhythm, because a pill felt like a shortcut.
+energy|x|health|Picture chest pains and a racing heart in the ER at 19, from energy drinks and no sleep. It happens.
+porn|x|love|Picture your partner finding your history and the look on their face. Trust breaks in a second and takes years to fix.
+any|x|family|Picture your loved ones a year from now. Are they proud and relieved, or terrified and exhausted? You decide tonight.
+any|x|mind|Picture yourself five years from now, still stuck in this. Scared? Good. Use that. Start changing it today.
 `/*CARDS-END*/;
 const CARDS = CARD_TXT.trim().split('\n').map(l => { const [h,t,tags,...rest] = l.split('|'); return [h, t, rest.join('|'), tags ? tags.split(',') : []]; });
 let lastCard = -1;
@@ -738,9 +769,11 @@ function drawCard(habitsOverride, tonesOverride){
 const cardHTML = (c, opts={}) => `<section class="rc" data-tone="${c[1]}" aria-live="polite">
   <div class="top"><span class="tone">${TONES[c[1]]}</span><span class="hab">${c[0]==='any'?'Any urge':c[0]==='drugs'?'Drugs':HABITS[c[0]]}</span></div>
   <q>${c[2]}</q>
+  ${c[1]==='x'?`<div class="rcfoot" style="padding-top:2px"><button class="rcact" data-rcact="1">That's not me. Ride out this urge now</button></div>`:''}
   ${opts.next===false?'':`<div class="rcfoot"><span class="small muted">Reality check</span><button class="rcnext" data-rcnext="${opts.key||''}">Next card</button></div>`}
 </section>`;
 function bindCards(root=document){
+  root.querySelectorAll('[data-rcact]').forEach(b => b.onclick = () => { closeModal(); go('craving'); });
   root.querySelectorAll('[data-rcnext]').forEach(b => b.onclick = () => {
     const key = b.dataset.rcnext; const hs = key ? [key] : null;
     const el = b.closest('.rc'); const c = drawCard(hs);
@@ -977,7 +1010,7 @@ function logDrink(type){
       });
   } else if(n > a.limit){
     modal(`${buddy(`<p>Logged. You're ${fmtN(n-a.limit)} over the plan you made earlier. No shame, I just want you to have the full picture.</p>`, 'care')}
-      ${cardHTML(drawCard(['alcohol'], (S.settings.tones||[]).filter(t=>t!=='f').length ? (S.settings.tones||[]).filter(t=>t!=='f') : null), {next:false})}
+      ${cardHTML(drawCard(['alcohol'], [...new Set([...(S.settings.tones||[]).filter(t=>t!=='f'&&t!=='g'), 'x'])]), {next:false})}
       <p class="muted small">Before the next one, try a 10-minute pause. If you still want it after, it's your call.</p>
       <button class="btn block" data-a="ride">Pause 10 minutes with me</button>
       <button class="btn ghost block" data-a="ok">Got it</button>`, m => {
@@ -1357,7 +1390,7 @@ function quiz(step){
     { key:'habits', title:'What do you want to cut back on?', sub:'Pick as many as you like. Buoy tracks drinks, and its cards and craving timer cover all of these.', opts:HABITS, src:()=>S.settings.habits, set:v=>S.settings.habits=v, min:1 },
     { key:'stakes', title:'What would you hate to lose?', sub:'Your cards will hit on what matters most to you.', opts:STAKES, src:()=>P.stakes, set:v=>P.stakes=v, min:0 },
     { key:'when', title:'When does the urge usually hit?', sub:'Buoy will time your daily reminder around it.', opts:WHEN, src:()=>P.when, set:v=>P.when=v, min:0 },
-    { key:'tones', title:'How should Buoy talk to you?', sub:'Savage cards roast your choices hard (never your worth). Change this anytime in My why.', opts:Object.fromEntries(Object.entries(TONES).map(([k,v])=>[k, v + ({g:': what you get instead',f:': jokes',s:': eye-rolls',t:': straight facts',v:': no mercy'}[k])])), src:()=>S.settings.tones, set:v=>S.settings.tones=v, min:1 }
+    { key:'tones', title:'How should Buoy talk to you?', sub:'Savage cards roast your choices hard (never your worth). Change this anytime in My why.', opts:Object.fromEntries(Object.entries(TONES).map(([k,v])=>[k, v + ({g:': what you get instead',f:': jokes',s:': eye-rolls',t:': straight facts',v:': no mercy',x:': scare me straight'}[k])])), src:()=>S.settings.tones, set:v=>S.settings.tones=v, min:1 }
   ];
   const st = steps[step]; let sel = new Set(st.src()||[]);
   modal(`<div class="quiz" style="display:flex;flex-direction:column;gap:14px">
