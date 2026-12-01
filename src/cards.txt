@@ -496,3 +496,29 @@ energy|x|health|Picture chest pains and a racing heart in the ER at 19, from ene
 porn|x|love|Picture your partner finding your history and the look on their face. Trust breaks in a second and takes years to fix.
 any|x|family|Picture your loved ones a year from now. Are they proud and relieved, or terrified and exhausted? You decide tonight.
 any|x|mind|Picture yourself five years from now, still stuck in this. Scared? Good. Use that. Start changing it today.
+alcohol|x|driving,kids,true|1988, Kentucky: a drunk driver went the wrong way on the interstate and hit a church bus full of kids coming home from an amusement park. 27 people died, 24 of them children.
+alcohol|x|driving,family,true|2009, New York: a mom drove the wrong way on the Taconic Parkway with a blood alcohol level over twice the limit. Eight people died, including four children.
+alcohol|x|driving,legal,true|2005, Long Island: a drunk driver going the wrong way hit a limo coming home from a wedding. A 7-year-old flower girl and the driver died. He got 18 years to life for murder.
+alcohol|x|driving,legal,true|2009, California: a drunk driver ran a red light and killed rising baseball star Nick Adenhart and two friends hours after his big game. The driver got 51 years to life.
+alcohol|x|driving,legal,true|2013, Texas: a 16-year-old drove drunk and killed four people helping at a broken-down car. His "affluenza" defense became infamous. Four families never got anyone back.
+alcohol|x|driving,true|1997, Paris: the driver of the car carrying Princess Diana was well over the legal alcohol limit. Three people in that car died, including Diana.
+alcohol|x|health,true|2011, London: singer Amy Winehouse died at 27 of alcohol poisoning after a binge. Her blood alcohol was over five times the drink-driving limit.
+alcohol|x|health,true|1980: Led Zeppelin drummer John Bonham drank about 40 shots of vodka in one day. He choked in his sleep and never woke up. He was 32.
+alcohol|x|health,true|Soccer legend George Best got a liver transplant in 2002, kept drinking, and died in 2005. A new liver couldn't outrun the bottle.
+alcohol|x|health,family,true|2017, Penn State: a 19-year-old pledge was given dangerous amounts of alcohol at a frat party, fell repeatedly, and died. Nobody called for help for nearly 12 hours.
+alcohol|x|health,true|2017, LSU: an 18-year-old pledge died from alcohol poisoning after a drinking game. His blood alcohol was more than six times the legal driving limit.
+alcohol|x|legal,true|1989, Alaska: the captain of the Exxon Valdez had been drinking before the tanker ran aground, causing one of the worst oil spills in history.
+alcohol|x|driving,family|It's 1:40 AM. You feel "fine." The road blurs for one second. The car in the other lane had a family of four in it. That second is all it takes.
+alcohol|x|kids|Your daughter waits by the window for you to pick her up from practice. You forgot, because you were drinking. She stops asking after that.
+alcohol|x|love|You wake up, check your phone and see 14 texts you sent your partner at 3 AM. Some are cruel. You don't remember any of them. Their bags are by the door.
+alcohol|x|career|Monday, 9 AM. HR wants to see you. Someone filmed you at the company party. It's already been shared. Your badge stops working by noon.
+alcohol|x|health|The doctor puts your scans on the screen and goes quiet. "How much do you drink?" You lie. The liver on the screen doesn't.
+alcohol|x|legal|You don't remember the fight. The guy you hit is in the ICU. The detective has the bar's video. You're on it, swinging first.
+alcohol|x|family|Christmas morning. Your kids open presents while you sleep it off upstairs. They'll remember that Christmas forever. You won't remember it at all.
+alcohol|x|health|You're 42. You try to skip drinking for a day and your hands won't stop shaking. Then the sweats. Then you see things that aren't there. That's how withdrawal starts.
+alcohol|x|driving,legal|You blew a 0.14. Your car gets towed. You spend the night in a cell next to a guy who threw up on himself. Tomorrow you call your boss from jail.
+alcohol|x|money|You open your banking app: $640 at a bar you don't remember, a $200 Uber, an Airbnb you never slept in. Rent is due Friday.
+alcohol|x|kids|Your son is 15. You find a bottle hidden in his room. You know exactly where he learned to hide it.
+alcohol|x|health|Freshman year. Your roommate passes out after a drinking game. Everyone says "let him sleep it off." In the morning, he isn't breathing.
+alcohol|x|family|Your mom drives four hours to bail you out. She doesn't yell. She just looks older than she did last month.
+alcohol|x|mind|You promised yourself just two. You wake up on the bathroom floor, no idea how you got home, and the shame hits harder than the headache.
