@@ -1323,7 +1323,7 @@ function why(){
     <section class="card">
       <h3>Your data</h3>
       <p class="small muted">Everything stays in this browser on this device. No account, nothing sent anywhere. Clearing browser data erases it.</p>
-      <div class="row"><button class="btn soft" id="export">Copy backup</button><button class="btn ghost" id="reset">Erase everything</button></div>
+      <div class="row"><button class="btn soft" id="export">Copy backup</button><button class="btn ghost" id="reset">Start over</button></div>
       <textarea id="exportbox" hidden readonly></textarea>
     </section>`;
 }
@@ -1344,9 +1344,9 @@ function bindWhy(){
   q('nudge').onchange=e=>{ S.settings.nudge=e.target.value; save(); Native.scheduleDaily(S.settings.nudge); };
   q('export').onclick=async()=>{ const txt=JSON.stringify(S); const box=q('exportbox'); box.value=txt; box.hidden=false;
     try{ await navigator.clipboard.writeText(txt); toast('Backup copied. Paste it somewhere safe.'); }catch(e){ box.select(); toast('Select the text below and copy it.'); } };
-  q('reset').onclick=()=>modal(`<h3>Erase everything?</h3><p class="muted">Your drinks, nights, cravings and reasons will be deleted from this device. This can't be undone.</p><div class="row"><button class="btn ghost" data-a="no" style="flex:1">Keep my data</button><button class="btn warn" data-a="yes" style="flex:1">Erase</button></div>`, m=>{
+  q('reset').onclick=()=>modal(`<h3>Start over?</h3><p class="muted">This deletes your drinks, nights, cravings, reasons and quiz answers from this device, then starts Buoy fresh from the beginning. This can't be undone.</p><div class="row"><button class="btn ghost" data-a="no" style="flex:1">Keep my data</button><button class="btn warn" data-a="yes" style="flex:1">Erase and start over</button></div>`, m=>{
     m.querySelector('[data-a=no]').onclick=closeModal;
-    m.querySelector('[data-a=yes]').onclick=()=>{ S=JSON.parse(JSON.stringify(DEFAULT)); S.started=Date.now(); save(); closeModal(); render(); toast('Erased. Fresh start.'); };
+    m.querySelector('[data-a=yes]').onclick=()=>{ Native.cancelNight(); U=null; S=JSON.parse(JSON.stringify(DEFAULT)); S.started=Date.now(); S.settings.upsideAdded=true; save(); closeModal(); go('tonight'); quiz(0); };
   });
 }
 
