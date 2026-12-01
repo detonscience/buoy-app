@@ -1,9 +1,9 @@
 # Buoy reality-check cards. One per line: habit|tone|tags|text
 # habit: alcohol weed opioids stimulants adderall energy drugs(any drug) porn gambling nicotine scrolling food any
 # tone: f funny, s sarcastic, t tough love, v savage (playful roast of the choice, never of the person's worth), g the upside (what you get instead), x wake-up call (vivid worst case; always paired with an action)
-# tags (what's at stake, used to tailor): kids family love career money health driving legal looks time sleep mind confidence. "hangover" marks morning-after cards.
+# tags (what's at stake, used to tailor): kids family love career money health driving legal looks time sleep mind confidence. "hangover" marks morning-after cards, "true" marks true stories, "src=NAME" names the source of a fact.
 alcohol|v|driving,legal|YEAH, SOUNDS LIKE A DUI MIGHT BE SOMETHING BENEFICIAL. RIGHT, DUMMY?
-alcohol|v|driving,money,legal|A DUI can run $10,000 or more in fines, lawyers and insurance. For a drink you won't remember. Genius move.
+alcohol|v|driving,money,legal,src=NHTSA|A DUI can run $10,000 or more in fines, lawyers and insurance. For a drink you won't remember. Genius move.
 alcohol|v|driving,legal|Nothing says "I've got this" like explaining to a cop why the road has three lanes.
 alcohol|v|driving,career|Can't wait to Uber to work for a year because of tonight? Bold.
 alcohol|s|driving,legal|Sure, you're "fine to drive." Every person in a DUI mugshot said the exact same thing.
@@ -30,13 +30,13 @@ alcohol|t|money|$15 a night, four nights a week, is over $3,000 a year. What wou
 alcohol|v|money|Spent $80 at the bar and remembered $20 of it. Incredible value, really.
 alcohol|s|money|Opening your banking app the next morning is a great way to sober up fast.
 alcohol|f|money|The bartender knows your order. Your bank knows your pattern. Your wallet knows grief.
-alcohol|t|health|Alcohol is linked to at least seven types of cancer. That fourth drink is not a vitamin.
+alcohol|t|health,src=WHO|Alcohol is linked to at least seven types of cancer. That fourth drink is not a vitamin.
 alcohol|t|health|Your liver can't text you. Fatty liver has no symptoms until it really, really does.
 alcohol|s|health|"Red wine is good for your heart." Said the wine industry, and nobody who reads current research.
 alcohol|f|health|Your liver has filed a formal complaint with HR. HR is also your liver.
 alcohol|v|health|Gave yourself heartburn, a headache and acid reflux, and paid for the privilege. Outstanding.
-alcohol|t|health|Heavy drinking raises your blood pressure every single time. Your heart keeps the receipts.
-alcohol|t|sleep|Alcohol knocks you out but steals your deep sleep. You're unconscious, not rested.
+alcohol|t|health,src=AHA|Heavy drinking raises your blood pressure every single time. Your heart keeps the receipts.
+alcohol|t|sleep,src=NIAAA|Alcohol knocks you out but steals your deep sleep. You're unconscious, not rested.
 alcohol|f|sleep|You slept 9 hours and woke up feeling like you were hit by a slow bus. That's alcohol sleep.
 alcohol|s|looks|Puffy face, red eyes, beer gut. Clearly the drink is doing wonders for your look.
 alcohol|f|looks|A beer has about 150 calories. Six beers is a whole extra dinner you didn't even taste.
@@ -79,19 +79,19 @@ weed|v|mind|Forgot what you walked into the room for? Again? Big brain energy, t
 weed|v|career|"I'm more creative high." Cool, where's all the stuff you made?
 weed|t|mind|Daily weed use is linked to anxiety, paranoia and, for some people, psychosis. It's not "just a plant."
 weed|t|sleep|Using weed to sleep can backfire. Quit and you get weeks of vivid dreams and bad nights while your brain readjusts.
-weed|t|health|Cannabis hyperemesis is real: daily users can end up with nonstop vomiting in the ER.
+weed|t|health,src=CDC|Cannabis hyperemesis is real: daily users can end up with nonstop vomiting in the ER.
 weed|t|legal,driving|Driving high is still impaired driving. Cops can charge it, and courts don't care that it's legal to buy.
 weed|t|career|Plenty of jobs, licenses and security clearances are still off-limits if you test positive.
 weed|t|time|If you can't enjoy a normal Tuesday without being high, the weed is running the show.
 weed|s|love|Your partner totally loves talking to someone who is only half there every night.
-opioids|t|health|Pills bought on the street can contain fentanyl. You can't see it, smell it or taste it.
-opioids|t|health|About 2 mg of fentanyl, the size of a few grains of salt, can kill. Don't use alone. Carry naloxone.
+opioids|t|health,src=DEA|Pills bought on the street can contain fentanyl. You can't see it, smell it or taste it.
+opioids|t|health,src=DEA|About 2 mg of fentanyl, the size of a few grains of salt, can kill. Don't use alone. Carry naloxone.
 opioids|t|family|Overdose doesn't end your pain. It hands it to everyone who loves you.
-opioids|t|health|Tolerance drops fast after a break. Taking your old dose after time off is how many overdoses happen.
+opioids|t|health,src=NIDA|Tolerance drops fast after a break. Taking your old dose after time off is how many overdoses happen.
 opioids|t|money,legal|Opioid habits drain savings, then relationships, then everything else. Get help early. It works.
 opioids|s|health|Constipation, nodding off and sweating through withdrawal. What a glamorous lifestyle.
 opioids|t|kids|Kids find pills. Lock them up, or better yet, ask for help getting off them.
-opioids|t|health|Medications like buprenorphine and methadone cut overdose risk dramatically. Asking a doctor is strength, not failure.
+opioids|t|health,src=NIDA|Medications like buprenorphine and methadone cut overdose risk dramatically. Asking a doctor is strength, not failure.
 opioids|v|health|"I can handle it." That's also what the nodding-off person on the couch said.
 stimulants|t|health|Cocaine and meth push your heart rate and blood pressure up hard. Young people have heart attacks from them.
 stimulants|t|health|Street cocaine is often cut with fentanyl now. One line is a gamble with your life.
@@ -154,7 +154,7 @@ gambling|t|money|Chasing losses is how small losses become life-changing ones.
 gambling|t||Sportsbooks limit people who win. Think about who they keep.
 gambling|t|love,family|Gambling debt is one of the top reasons marriages end. It hides until it can't.
 gambling|t|legal|Some people "borrow" from work or family to keep betting. That's how gambling turns into a crime.
-gambling|t|mind|Problem gambling has one of the highest suicide rates of any addiction. If it's getting dark, call a helpline now.
+gambling|t|mind,src=The Lancet Public Health|Problem gambling has one of the highest suicide rates of any addiction. If it's getting dark, call a helpline now.
 gambling|t|money|Apps make betting one tap away so you never feel the money leave. Delete the app.
 gambling|t|kids|Your kids' college fund isn't a bankroll.
 nicotine|f||Your vape flavor is called Blue Razz Ice. Your lungs would like a word.
@@ -166,7 +166,7 @@ nicotine|v||Sucking on a USB stick every 4 minutes. Very cool, very independent.
 nicotine|v|health|Paying to cough. Incredible.
 nicotine|t||The "stress relief" is just relief from the withdrawal it caused.
 nicotine|t||A craving lasts about 5 minutes. You can outlast 5 minutes.
-nicotine|t|health|Smoking kills up to half of the people who keep doing it. Those aren't good odds.
+nicotine|t|health,src=WHO|Smoking kills up to half of the people who keep doing it. Those aren't good odds.
 nicotine|t|kids|Kids copy what you do, not what you say.
 nicotine|t|health|Within weeks of quitting, circulation improves and breathing gets easier. Your body is waiting.
 nicotine|t|looks|Smoking ages your skin faster and stains your teeth. The mirror keeps score.
@@ -181,7 +181,7 @@ scrolling|v|family|Your kid is talking to you right now. The algorithm can wait,
 scrolling|t||The feed never ends. That's the design, not an accident.
 scrolling|t|sleep|Late-night scrolling wrecks your sleep, and bad sleep makes every craving stronger.
 scrolling|t|kids,family|The people next to you want your attention. Your phone just wants your time.
-scrolling|t|mind|Heavy social media use is linked to anxiety and low mood. Notice how you feel after.
+scrolling|t|mind,src=U.S. Surgeon General|Heavy social media use is linked to anxiety and low mood. Notice how you feel after.
 food|f|looks|That family-size bag of chips was not meant for a family of one.
 food|s|health|Eating standing at the fridge at midnight. Peak self-care.
 food|v|looks|Third dessert? Bold. Your jeans have filed a complaint.
@@ -198,10 +198,10 @@ any|t||You're not weak for wanting it. You're strong every time you wait.
 any|t||Every time you say no, the next no gets easier. That's how brains rewire.
 any|t|family|Picture the person who loves you most watching you right now. What would they ask you to do?
 any|t|mind|Slips happen. Shame keeps you stuck; getting back up is the whole game.
-weed|t|mind|Daily use of high-strength weed is linked to a much higher risk of psychosis. Today's weed is far stronger than it was 30 years ago.
-weed|t|mind|About 3 in 10 people who use weed develop cannabis use disorder. "It's not addictive" is a myth.
+weed|t|mind,src=The Lancet Psychiatry|Daily use of high-strength weed is linked to a much higher risk of psychosis. Today's weed is far stronger than it was 30 years ago.
+weed|t|mind,src=CDC|About 3 in 10 people who use weed develop cannabis use disorder. "It's not addictive" is a myth.
 weed|t|health|Smoking weed irritates your lungs like any smoke: coughing, phlegm, bronchitis.
-weed|t|health|Studies link regular weed use to higher risk of heart attack and stroke, even in younger adults.
+weed|t|health,src=JAHA|Studies link regular weed use to higher risk of heart attack and stroke, even in younger adults.
 weed|t|mind|If you started young, weed hits a still-developing brain. Memory and focus can take the hit.
 weed|t|driving,legal|Weed slows your reaction time and judgment behind the wheel. "I drive better high" is how crashes start.
 weed|s|mind|Can't eat, sleep or relax without it? Sounds super chill and not at all like dependence.
@@ -211,15 +211,15 @@ weed|f|looks|Red eyes, couch dent, Cheeto fingers. A strong look.
 weed|v|career|Your five-year plan is "roll another one." Visionary stuff.
 weed|v|time|Another day lost to the couch. The couch is thriving. You, less so.
 weed|t|sleep|Weed can cut REM sleep, the dreaming sleep your brain needs to process the day.
-weed|t|kids|Edibles look like candy. Kids end up in the ER every year from eating them.
-nicotine|t|health|Cigarette smoke has about 7,000 chemicals, and around 70 of them cause cancer.
-nicotine|t|health|Smokers lose about 10 years of life on average. That's a decade of birthdays.
-nicotine|t|health|Smoking is the leading cause of preventable death worldwide. Not a fun record to help set.
-nicotine|t|kids|Secondhand smoke raises kids' risk of asthma, ear infections and sudden infant death.
-nicotine|t|health|20 minutes after your last cigarette, your heart rate starts dropping. Your body starts healing fast.
-nicotine|t|health|A year after quitting, your extra risk of heart disease drops by about half.
+weed|t|kids,src=AAP|Edibles look like candy. Kids end up in the ER every year from eating them.
+nicotine|t|health,src=CDC|Cigarette smoke has about 7,000 chemicals, and around 70 of them cause cancer.
+nicotine|t|health,src=CDC|Smokers lose about 10 years of life on average. That's a decade of birthdays.
+nicotine|t|health,src=WHO|Smoking is the leading cause of preventable death worldwide. Not a fun record to help set.
+nicotine|t|kids,src=CDC|Secondhand smoke raises kids' risk of asthma, ear infections and sudden infant death.
+nicotine|t|health,src=American Lung Association|20 minutes after your last cigarette, your heart rate starts dropping. Your body starts healing fast.
+nicotine|t|health,src=CDC|A year after quitting, your extra risk of heart disease drops by about half.
 nicotine|t|love|Smoking damages blood vessels everywhere, including the ones you'd rather keep working in the bedroom.
-nicotine|t|health|Smoking causes COPD: slowly losing the ability to breathe. There's no cure.
+nicotine|t|health,src=CDC|Smoking causes COPD: slowly losing the ability to breathe. There's no cure.
 nicotine|t|health|Vapes deliver a lot of nicotine fast. Some pods hold about as much as a pack of cigarettes.
 nicotine|s|looks|Yellow fingers and gray skin. Smoking really is the beauty secret nobody asked for.
 nicotine|s|health|Nothing says "free spirit" like planning your whole day around smoke breaks.
@@ -229,9 +229,9 @@ nicotine|v|health|Paying a company to slowly take your breath away, and not in t
 nicotine|v|money|You've basically funded a tobacco executive's boat. Proud?
 nicotine|v||Hiding a vape in your sleeve like you're 14. Adulting at its finest.
 adderall|t|health|Adderall misuse pushes your heart rate and blood pressure up. Mix it with alcohol or energy drinks and the risk climbs.
-adderall|t|health|Fake "Adderall" sold online or by friends has been found to contain meth and fentanyl.
-adderall|t|legal|Adderall is a Schedule II drug. Selling or even sharing your prescription can be a felony.
-adderall|t|mind|In people without ADHD, Adderall mostly makes you feel smarter. Studies show it barely improves actual test scores.
+adderall|t|health,src=DEA|Fake "Adderall" sold online or by friends has been found to contain meth and fentanyl.
+adderall|t|legal,src=DEA|Adderall is a Schedule II drug. Selling or even sharing your prescription can be a felony.
+adderall|t|mind,src=Neuropsychopharmacology|In people without ADHD, Adderall mostly makes you feel smarter. Studies show it barely improves actual test scores.
 adderall|t|mind|High doses can cause anxiety, paranoia and even psychosis.
 adderall|t|sleep|Popping a pill to stay up studying wrecks your sleep, and sleep is when your brain stores what you studied.
 adderall|t|mind|The crash after misuse brings exhaustion and low mood. Many people take more to escape it. That's how dependence starts.
@@ -242,12 +242,12 @@ adderall|f|time|You took Adderall to study and then cleaned your whole kitchen w
 adderall|v|career|Needing a pill to answer emails? Big brain energy, genius.
 adderall|v|health|Heart racing at 2 AM, wide awake, assignment still not done. Top-tier plan, dummy.
 adderall|t|health|If you have a prescription, take it exactly as prescribed. If you don't, you don't know what it's doing to your heart.
-energy|t|health|Many energy drinks pack 200 to 300 mg of caffeine in one can. Healthy adults are advised to stay under about 400 mg a day, total.
-energy|t|health|Too much caffeine can cause a racing heart, palpitations, shakiness and chest pain. People do end up in the ER.
-energy|t|health|Mixing energy drinks with alcohol makes you feel less drunk than you are, so people drink more and take more risks.
+energy|t|health,src=FDA|Many energy drinks pack 200 to 300 mg of caffeine in one can. Healthy adults are advised to stay under about 400 mg a day, total.
+energy|t|health,src=FDA|Too much caffeine can cause a racing heart, palpitations, shakiness and chest pain. People do end up in the ER.
+energy|t|health,src=CDC|Mixing energy drinks with alcohol makes you feel less drunk than you are, so people drink more and take more risks.
 energy|t|sleep|Caffeine stays in your body for hours. A 4 PM energy drink is still keeping you up at midnight.
 energy|t|health|A big can of regular energy drink can have over 50 g of sugar. That's more than a full day's recommended limit.
-energy|t|kids|Pediatricians say kids and teens shouldn't have energy drinks at all.
+energy|t|kids,src=AAP|Pediatricians say kids and teens shouldn't have energy drinks at all.
 energy|t|mind|Daily energy drinks can turn into dependence: headaches, fog and crankiness until the next can.
 energy|t|health|Energy drinks are acidic and sugary. Your teeth are dissolving a little with every sip.
 energy|s|sleep|Wired at 2 AM, exhausted at 2 PM, chugging a can at 3 PM. Perfect system.
@@ -283,11 +283,11 @@ alcohol|v|hangover|Lost your keys, your wallet, your dignity and Saturday. Gaine
 alcohol|v|love,hangover|You told your boss you loved them and cried in an Uber. Legendary night, dummy.
 alcohol|v|mind,hangover|"I don't remember" isn't a fun story. It's a confession, genius.
 alcohol|v|hangover|Traded everything you care about for a pounding head and a group chat apology tour. Smart.
-alcohol|t|health,hangover|Blackouts are a sign of dangerous drinking. Your blood alcohol got high enough to shut down memory.
+alcohol|t|health,hangover,src=NIAAA|Blackouts are a sign of dangerous drinking. Your blood alcohol got high enough to shut down memory.
 alcohol|t|mind,hangover|Each morning-after you swear "never again" and feel awful is your future self begging you. Listen this time.
 nicotine|v|looks,love|Smoker's breath: like kissing an ashtray that ate a diaper. Hot.
 nicotine|v|looks|Your breath smells like poop and a campfire had a baby. Mints aren't saving you, champ.
-nicotine|t|looks,health|Smokers get gum disease about twice as often as nonsmokers, and gum disease is a top reason people lose their teeth.
+nicotine|t|looks,health,src=CDC|Smokers get gum disease about twice as often as nonsmokers, and gum disease is a top reason people lose their teeth.
 nicotine|t|looks|Smoking stains teeth yellow and brown, and no whitening strip fixes gums that are pulling away.
 nicotine|s|love|Nothing says "kiss me" like breath that clears a room.
 nicotine|f|looks|Your dentist sees your X-rays and quietly starts planning a vacation on your bill.
@@ -300,7 +300,7 @@ alcohol|g|kids,family|Sober Saturday mornings: pancakes, the park, actually bein
 alcohol|g|love|A clear-headed date night where you remember every word. That's the good stuff.
 alcohol|g|career|Show up sharp every Monday and people start noticing. Promotions go to the person who's always there.
 alcohol|g|time|No hangover means you get your whole Saturday back. That's 52 extra days a year.
-alcohol|g|health|A month off alcohol can lower blood pressure and liver fat. Your body bounces back fast.
+alcohol|g|health,src=BMJ Open|A month off alcohol can lower blood pressure and liver fat. Your body bounces back fast.
 alcohol|g|mind|Waking up with zero dread, zero "what did I say?" Just peace. That's what you're buying.
 alcohol|g|driving|Driving home yourself, every time, with nothing to worry about. Freedom.
 weed|g|mind|A few weeks off weed and many people notice sharper memory, more energy and wild, vivid dreams.
@@ -332,33 +332,33 @@ any|g|mind|One year from now, you could be the person who used to struggle with 
 any|g|family|The people who love you get the real you back. That's the best gift you can give them.
 any|g|health|Your body heals faster than you think. Give it a few weeks and it starts paying you back.
 alcohol|t|driving,legal|Kill someone while driving drunk and it's vehicular homicide. People go to prison for years, sometimes decades.
-alcohol|t|driving,family|Drunk driving kills over 12,000 people a year in the US alone. Every one of them had somewhere to be.
+alcohol|t|driving,family,src=NHTSA|Drunk driving kills over 12,000 people a year in the US alone. Every one of them had somewhere to be.
 alcohol|t|driving,legal|One drunk drive can end with you in handcuffs, in a cell overnight, wearing the same clothes you partied in.
 alcohol|t|driving,kids|Imagine your kids visiting you in prison because of one ride home. That's a real visiting room somewhere tonight.
 alcohol|t|driving|A car is two tons of metal. Drunk, you're steering it with the reflexes of someone half asleep.
 alcohol|t|driving,legal|Hit a pedestrian drunk and you don't just lose your license. You live with their face forever.
-alcohol|t|health|Alcohol kills around 2.6 million people a year worldwide. It doesn't feel dangerous until it is.
-alcohol|t|health|Alcohol poisoning can stop your breathing. Binge drinking games have killed people at their first party.
-alcohol|t|health|Never mix alcohol with sleeping pills, anxiety meds or opioids. Together they can stop your breathing in your sleep.
+alcohol|t|health,src=WHO|Alcohol kills around 2.6 million people a year worldwide. It doesn't feel dangerous until it is.
+alcohol|t|health,src=CDC|Alcohol poisoning can stop your breathing. Binge drinking games have killed people at their first party.
+alcohol|t|health,src=FDA|Never mix alcohol with sleeping pills, anxiety meds or opioids. Together they can stop your breathing in your sleep.
 alcohol|t|health|Cirrhosis scars your liver for good. Many people with it never had a single symptom until it was advanced.
-alcohol|t|health|Long-term heavy drinking shrinks the brain and raises dementia risk. Memory isn't a renewable resource.
-alcohol|t|health|Heavy drinking can cause pancreatitis: pain so bad people describe it as being stabbed from the inside.
+alcohol|t|health,src=The Lancet|Long-term heavy drinking shrinks the brain and raises dementia risk. Memory isn't a renewable resource.
+alcohol|t|health,src=NIAAA|Heavy drinking can cause pancreatitis: pain so bad people describe it as being stabbed from the inside.
 alcohol|t|health|Alcohol is a leading cause of throat, mouth, liver, colon and breast cancer. The "just social drinking" kind adds up.
-alcohol|t|health|Heavy drinkers have a much higher risk of irregular heartbeat and stroke. Your heart keeps count.
+alcohol|t|health,src=AHA|Heavy drinkers have a much higher risk of irregular heartbeat and stroke. Your heart keeps count.
 alcohol|t|family,legal|A huge share of domestic violence calls involve alcohol. Nobody plans to become that person. It happens a few drinks at a time.
 alcohol|t|family|Divorce papers often list "drinking" somewhere. Kids end up splitting holidays because of a bottle.
-alcohol|t|kids|Children of heavy drinkers carry it for life: anxiety, trust issues, and a higher chance of drinking problems themselves.
+alcohol|t|kids,src=NIAAA|Children of heavy drinkers carry it for life: anxiety, trust issues, and a higher chance of drinking problems themselves.
 alcohol|t|kids,legal|Child protective services can step in when drinking puts kids at risk. That's a knock on the door nobody recovers from easily.
 alcohol|t|career|Showing up drunk, or not showing up, is one of the most common reasons people get fired.
 alcohol|t|career,legal|A DUI can cost you a job that requires driving, a security clearance, or a professional license.
 alcohol|t|money|People have lost houses, savings and retirement to drinking. It rarely happens all at once. It happens one bad year at a time.
 alcohol|t|legal|Most violent crimes involve someone who was drinking. Don't let one night turn you into a defendant.
-alcohol|t|mind|Alcohol is involved in a large share of suicides. If drinking makes the dark thoughts louder, call a crisis line tonight.
+alcohol|t|mind,src=CDC|Alcohol is involved in a large share of suicides. If drinking makes the dark thoughts louder, call a crisis line tonight.
 alcohol|t|family|Funerals for people who drank themselves to death are some of the quietest rooms on earth.
 alcohol|t|love|Partners leave not because of one bad night, but because of the hundredth "I'm sorry, it won't happen again."
 alcohol|t|health|Falls, burns, drownings, fights. Alcohol is behind a huge share of injuries that land people in the ER.
 alcohol|t|kids|Your kids learn what's normal from watching you. Drinking every night teaches them it's normal.
-alcohol|t|health|Stopping suddenly after heavy daily drinking can cause seizures. If that's you, see a doctor before you quit, not after.
+alcohol|t|health,src=NIAAA|Stopping suddenly after heavy daily drinking can cause seizures. If that's you, see a doctor before you quit, not after.
 alcohol|v|legal|Orange jumpsuits don't come in your size, champ. Call a ride.
 alcohol|v|driving,legal|"I've driven home like this a hundred times." Cool, the 101st only needs to go wrong once, genius.
 alcohol|v|family|Lost the house, the dog and the weekend visits. But hey, the bar still knows your name.
@@ -386,7 +386,7 @@ alcohol|g|love|You'll remember every conversation, every laugh, every "I love yo
 alcohol|g|kids|Kids notice when you're really present. Board games, homework help, bedtime stories. They'll remember this version of you.
 alcohol|g|health|Two drinks instead of five means a fraction of the hangover, or none at all.
 alcohol|g|mind|Keeping promises to yourself builds real confidence. Sticking to your number counts.
-drugs|t|health|Tens of thousands of people die from overdoses every year in the US. Most never thought it would be them.
+drugs|t|health,src=CDC|Tens of thousands of people die from overdoses every year in the US. Most never thought it would be them.
 drugs|t|legal|Drug charges can mean prison, a record and losing the right to vote, own a gun or travel to some countries.
 drugs|t|family|Parents bury kids every day because of one pill that wasn't what the label said.
 drugs|t|kids|Losing custody over drugs is common. Getting it back takes years of proving yourself.
@@ -399,11 +399,11 @@ drugs|g|money|No more dealer means more money every single week. Watch your bank
 drugs|g|family|Your family gets to stop worrying every time the phone rings late at night.
 weed|t|legal|Weed is still illegal in many places. A possession charge abroad or across a state line can mean jail.
 weed|g|mind|Most people feel sharper, more motivated and less anxious within a month of stopping.
-nicotine|t|health|Lung cancer kills more people than any other cancer, and smoking causes most of it.
+nicotine|t|health,src=American Cancer Society|Lung cancer kills more people than any other cancer, and smoking causes most of it.
 nicotine|t|health|Smokers are far more likely to have a heart attack or stroke, even in their 30s and 40s.
 nicotine|t|family|People dying of COPD often say the same thing: "I wish I'd quit when I was younger."
 nicotine|t|health|Some smokers end up on oxygen tanks, carrying their next breath around on wheels.
-nicotine|g|health|Ten years after quitting, your risk of dying from lung cancer is about half that of a smoker.
+nicotine|g|health,src=CDC|Ten years after quitting, your risk of dying from lung cancer is about half that of a smoker.
 nicotine|g|health|Your sense of taste and smell come back. Food becomes a whole new experience.
 gambling|t|legal|People steal from employers, family and friends to cover gambling debts. Many end up in prison.
 gambling|t|family|Gambling debt destroys families quietly, then all at once.
@@ -543,7 +543,7 @@ scrolling|t|mind|Apps are designed by teams of engineers to keep you scrolling a
 scrolling|t|mind|Endless short videos train your brain to crave constant novelty. Books, work and conversations start feeling "boring."
 scrolling|t|mind|Doomscrolling bad news raises anxiety and stress without making the world any better.
 scrolling|t|sleep|Blue light and an overstimulated brain delay sleep. Your 2 AM scroll costs you tomorrow's focus.
-scrolling|t|mind|Comparing your life to curated feeds is linked to lower self-esteem, especially for teens.
+scrolling|t|mind,src=U.S. Surgeon General|Comparing your life to curated feeds is linked to lower self-esteem, especially for teens.
 scrolling|t|kids|Kids copy your screen habits. If they always see your face lit by a phone, that becomes normal.
 scrolling|t|time|Two hours a day on social media is about 30 full days a year. A whole month, gone to the feed.
 scrolling|t|career|Every "quick check" at work costs minutes to refocus. Ten checks a day and your best work never happens.
@@ -571,7 +571,7 @@ porn|g|confidence|Thirty days off and many people report feeling more confident,
 porn|g|confidence,love|Real-life connection builds real confidence. Every conversation you start makes the next one easier.
 porn|g|confidence|Keep one promise to yourself today. That's how self-respect is built, one day at a time.
 porn|t|mind|Compulsive porn use hits the same reward system as other addictions. Over time, normal pleasures can feel flat.
-porn|t|mind|In one study, viewing porn while doing a memory task made people's working memory worse. Your focus pays the price.
+porn|t|mind,src=Journal of Sex Research|In one study, viewing porn while doing a memory task made people's working memory worse. Your focus pays the price.
 porn|t|mind,career|Constant novelty-chasing trains your brain to get bored fast. Work, books and conversations start feeling slow.
 porn|t|mind|Using porn to escape stress or sadness teaches your brain to run from feelings instead of dealing with them.
 porn|t|sleep|Late-night sessions push bedtime later and wreck sleep, and poor sleep hurts memory and mood the next day.
@@ -582,3 +582,12 @@ porn|f|mind|Your brain on porn: 47 tabs open, zero thoughts finished.
 porn|v|mind|Can't remember where you put your keys but you remember every bookmark. Priorities, genius.
 porn|g|mind|After a few weeks off, many people say their focus, energy and motivation come back.
 porn|g|mind|Give your reward system a break and everyday things start feeling good again: music, food, a real conversation.
+porn|t|confidence,mind|The guilt hits about 30 seconds after you close the tab. Every time. Skip the whole cycle tonight.
+porn|t|confidence,mind|Shame makes you hide. Hiding makes you lonely. Loneliness makes you reach for porn again. Break the loop by telling one trusted person.
+porn|t|confidence,love|Secrets weigh more than you think. Many people say the guilt of hiding it hurt more than the habit itself.
+porn|t|confidence,mind|Feeling guilty means your values are still in there fighting. Listen to that part of you.
+porn|s|confidence|Ah, the post-session guilt spiral. Truly the highlight of anyone's evening.
+porn|v|confidence|Ten minutes of "fun," three hours of feeling like garbage. Incredible exchange rate, champ.
+porn|f|confidence|You cleared your history faster than you've ever cleared anything in your life.
+porn|g|confidence,mind|No more guilt, no more hiding, no more 2 AM regret. That lightness is waiting on the other side.
+porn|g|confidence|Slipped? Guilt is useful for one second, as a signal. Then let it go and start again. Shame keeps you stuck, action sets you free.
